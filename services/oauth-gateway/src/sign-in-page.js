@@ -9,7 +9,7 @@ const document = `<!doctype html>
   <style>
     :root { --bg: #09060f; --panel: #110c19; --border: #32243e; --text: #f4effa; --muted: #aca1bd; --accent: #a855f7; --magenta: #ec4899; color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
     * { box-sizing: border-box; }
-    body { background: radial-gradient(ellipse at 50% 28%, #a855f714, transparent 55%), linear-gradient(#09060fd9, #09060fe8), url("/jdm-stickerwall.png") center top / cover no-repeat fixed, var(--bg); margin: 0; min-height: 100vh; font-size: 16px; line-height: 1.6; }
+    body { background: transparent; margin: 0; min-height: 100vh; font-size: 16px; line-height: 1.6; }
     a { color: var(--accent); text-underline-offset: .22em; }
     a:hover { color: #d8b4fe; }
     a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
@@ -84,7 +84,7 @@ export function signInPage(method = 'GET') {
   return new Response(method === 'HEAD' ? null : document, { headers: {
     'Content-Type': 'text/html; charset=utf-8',
     'Cache-Control': 'no-store',
-    'Content-Security-Policy': "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+    'Content-Security-Policy': "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
     'Referrer-Policy': 'no-referrer'

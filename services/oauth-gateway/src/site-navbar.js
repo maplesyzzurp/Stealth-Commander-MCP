@@ -1,21 +1,33 @@
 export const SITE_BRAND = {
-  name: 'Stealth Commander',
-  href: '/',
-  icon: '/icon.png'
+  name: "Stealth Commander",
+  href: "/",
+  icon: "/icon.png",
 };
 
 export const SITE_NAV_LINKS = [
-  { href: '/about', label: 'About' },
-  { href: '/support', label: 'Support' }
+  { href: "/about", label: "About" },
+  { href: "/support", label: "Support" },
 ];
 
-export const GITHUB_REPO_URL = 'https://github.com/maplesyzzurp/Stealth-Commander-MCP';
-export const GITHUB_ICON_PATH = 'M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.78 10.78 0 0 1 5.64 0c2.15-1.46 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.1v3.08c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z';
-export const PROFILE_ICON_PATHS = '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5"/>';
-export const GEAR_ICON_PATHS = '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>';
-export const SIGNOUT_ICON_PATHS = '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>';
+export const GITHUB_REPO_URL =
+  "https://github.com/maplesyzzurp/Stealth-Commander-MCP";
+export const GITHUB_ICON_PATH =
+  "M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.78 10.78 0 0 1 5.64 0c2.15-1.46 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.1v3.08c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z";
+export const PROFILE_ICON_PATHS =
+  '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5"/>';
+export const GEAR_ICON_PATHS =
+  '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>';
+export const SIGNOUT_ICON_PATHS =
+  '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>';
 
-const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const escapeHtml = (value) =>
+  String(value ?? "").replace(
+    /[&<>"']/g,
+    (ch) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        ch
+      ],
+  );
 
 export const NAVBAR_CSS = `
 html { background: #09060f; scrollbar-gutter: stable; }
@@ -379,19 +391,31 @@ html { background: #09060f; scrollbar-gutter: stable; }
 }
 `;
 
-export function renderSiteHeader({ currentPath = '/', signedIn = false, showStatusDot = false, profileMode = 'link', user = null } = {}) {
-  const navLinks = SITE_NAV_LINKS.map(link => {
-    const current = currentPath === link.href ? ' aria-current="page"' : '';
+export function renderSiteHeader({
+  currentPath = "/",
+  signedIn = false,
+  showStatusDot = false,
+  profileMode = "link",
+  user = null,
+} = {}) {
+  const navLinks = SITE_NAV_LINKS.map((link) => {
+    const current = currentPath === link.href ? ' aria-current="page"' : "";
     return `<a class="pill-nav-item" href="${link.href}"${current}>${link.label}</a>`;
-  }).join('');
+  }).join("");
 
-  const dotHtml = showStatusDot
-    ? `<span class="dot" id="hdot" data-state="disconnected" role="status" aria-label="Site connection not confirmed" title="Site connection not confirmed"></span>`
-    : '';
+  const dotHtml =
+    showStatusDot ?
+      `<span class="dot" id="hdot" data-state="disconnected" role="status" aria-label="Site connection not confirmed" title="Site connection not confirmed"></span>`
+    : "";
 
-  const renderIcon = (paths, size) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
-  const signUpCurrent = currentPath === '/sign-up' || currentPath === '/sign-in' ? ' aria-current="page"' : '';
-  const dashboardCurrent = currentPath === '/dashboard' ? ' aria-current="page"' : '';
+  const renderIcon = (paths, size) =>
+    `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+  const signUpCurrent =
+    currentPath === "/sign-up" || currentPath === "/sign-in" ?
+      ' aria-current="page"'
+    : "";
+  const dashboardCurrent =
+    currentPath === "/dashboard" ? ' aria-current="page"' : "";
 
   let authControls;
   if (signedIn) {
@@ -399,18 +423,25 @@ export function renderSiteHeader({ currentPath = '/', signedIn = false, showStat
     const accountBtnSvg = renderIcon(PROFILE_ICON_PATHS, 15);
     const gearBtnSvg = renderIcon(GEAR_ICON_PATHS, 15);
     const signOutSvg = renderIcon(SIGNOUT_ICON_PATHS, 15);
-    const displayEmail = typeof user?.email === 'string' && user.email ? user.email : '';
-    const displayName = (typeof user?.name === 'string' && user.name.trim()) ? user.name.trim() : (displayEmail ? displayEmail.split('@')[0] : 'Account');
-    const initial = (displayName[0] || 'A').toUpperCase();
+    const displayEmail =
+      typeof user?.email === "string" && user.email ? user.email : "";
+    const displayName =
+      typeof user?.name === "string" && user.name.trim() ? user.name.trim()
+      : displayEmail ? displayEmail.split("@")[0]
+      : "Account";
+    const initial = (displayName[0] || "A").toUpperCase();
 
-    const accountAction = profileMode === 'dashboard'
-      ? `<button type="button" class="profile-action" onclick="openProfileTab('account')">${accountBtnSvg}<span>Account</span></button>`
+    const accountAction =
+      profileMode === "dashboard" ?
+        `<button type="button" class="profile-action" onclick="openProfileTab('account')">${accountBtnSvg}<span>Account</span></button>`
       : `<a class="profile-action" href="/dashboard#account">${accountBtnSvg}<span>Account</span></a>`;
-    const settingsAction = profileMode === 'dashboard'
-      ? `<button type="button" class="profile-action" onclick="openProfileTab('settings')">${gearBtnSvg}<span>Settings</span></button>`
+    const settingsAction =
+      profileMode === "dashboard" ?
+        `<button type="button" class="profile-action" onclick="openProfileTab('settings')">${gearBtnSvg}<span>Settings</span></button>`
       : `<a class="profile-action" href="/dashboard#settings">${gearBtnSvg}<span>Settings</span></a>`;
-    const signOutAction = profileMode === 'dashboard'
-      ? `<button type="button" class="profile-action profile-signout" id="navLogoutBtn" onclick="logoutAccount()">${signOutSvg}<span>Sign Out</span></button>`
+    const signOutAction =
+      profileMode === "dashboard" ?
+        `<button type="button" class="profile-action profile-signout" id="navLogoutBtn" onclick="logoutAccount()">${signOutSvg}<span>Sign Out</span></button>`
       : `<form class="profile-signout-form" method="post" action="/logout"><button type="submit" class="profile-action profile-signout">${signOutSvg}<span>Sign Out</span></button></form>`;
 
     const profileDropdown = `<details class="profile-menu" id="profileMenu">
@@ -444,14 +475,23 @@ export function renderSiteHeader({ currentPath = '/', signedIn = false, showStat
 }
 
 export function injectSiteHeader(html, currentPath, options = {}) {
-  if (!html.includes('<!-- SITE_HEADER -->') && !/<header\b/i.test(html)) return html;
+  if (!html.includes("<!-- SITE_HEADER -->") && !/<header\b/i.test(html))
+    return html;
   const header = renderSiteHeader({ currentPath, ...options });
   const styleTag = `<style data-site-navbar>${NAVBAR_CSS}</style>`;
-  let result = html.includes('<!-- SITE_HEADER -->')
-    ? html.replace('<!-- SITE_HEADER -->', header)
-    : html.replace(/<header\b[^>]*>[\s\S]*?<\/header>/i, header);
-  if (!result.includes('data-site-navbar') && result.includes('</head>')) {
-    result = result.replace('</head>', `${styleTag}\n</head>`);
+  const bgStyleTag = `<link rel="stylesheet" href="/site-bg.css">`;
+  const bgMount = `<div id="site-bg" aria-hidden="true"></div>`;
+  const bgScript = `<script type="module" src="/site-bg.js"></script>`;
+  const layoutShell = `${bgMount}\n${header}`;
+  let result =
+    html.includes("<!-- SITE_HEADER -->") ?
+      html.replace("<!-- SITE_HEADER -->", layoutShell)
+    : html.replace(/<header\b[^>]*>[\s\S]*?<\/header>/i, layoutShell);
+  if (!result.includes("data-site-navbar") && result.includes("</head>")) {
+    result = result.replace("</head>", `${bgStyleTag}\n${styleTag}\n</head>`);
+  }
+  if (!result.includes("/site-bg.js") && result.includes("</body>")) {
+    result = result.replace("</body>", `${bgScript}\n</body>`);
   }
   return result;
 }

@@ -10,7 +10,7 @@ import { injectSiteHeader } from './site-navbar.js';
 
 const CONTROL = 'pc:control';
 const SESSION_SECONDS = 43200;
-const PUBLIC_INFORMATION_PATHS = new Map([['/', '/landing'], ['/about', '/about'], ['/support', '/support'], ['/icon.png', '/icon.png'], ['/app.js', '/app.js'], ['/app.css', '/app.css'], ['/robots.txt', '/robots.txt'], ['/sitemap.xml', '/sitemap.xml'], ['/social-card.png', '/social-card.png'], ['/jdm-stickerwall.png', '/jdm-stickerwall.png']]);
+const PUBLIC_INFORMATION_PATHS = new Map([['/', '/landing'], ['/about', '/about'], ['/support', '/support'], ['/icon.png', '/icon.png'], ['/app.js', '/app.js'], ['/app.css', '/app.css'], ['/site-bg.js', '/site-bg.js'], ['/site-bg.css', '/site-bg.css'], ['/robots.txt', '/robots.txt'], ['/sitemap.xml', '/sitemap.xml'], ['/social-card.png', '/social-card.png']]);
 const htmlEscape = value => String(value).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const digest = async value => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value))), b => b.toString(16).padStart(2, '0')).join('');
 const json = (status, error, headers = {}) => Response.json({ error }, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
@@ -362,26 +362,25 @@ export default {
         if (asset.status !== 200) return json(404, 'Public page not found.');
         const headers = new Headers(asset.headers);
         headers.delete('Set-Cookie');
-        const homepage = path === '/', bundle = path === '/app.js' || path === '/app.css';
-        if (path === '/app.js') headers.set('Content-Type', 'text/javascript; charset=utf-8');
-        if (path === '/app.css') headers.set('Content-Type', 'text/css; charset=utf-8');
+        const homepage = path === '/', bundle = path === '/app.js' || path === '/app.css' || path === '/site-bg.js' || path === '/site-bg.css';
+        if (path === '/app.js' || path === '/site-bg.js') headers.set('Content-Type', 'text/javascript; charset=utf-8');
+        if (path === '/app.css' || path === '/site-bg.css') headers.set('Content-Type', 'text/css; charset=utf-8');
         if (path === '/robots.txt') headers.set('Content-Type', 'text/plain; charset=utf-8');
         if (path === '/sitemap.xml') headers.set('Content-Type', 'application/xml; charset=utf-8');
         if (path === '/social-card.png') headers.set('Content-Type', 'image/png');
-        if (path === '/jdm-stickerwall.png') headers.set('Content-Type', 'image/png');
         headers.set('Cache-Control', homepage || bundle ? 'no-store' : 'public, max-age=300');
         headers.set('Content-Security-Policy', homepage
           ? "default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"
-          : "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
+          : "default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
         headers.set('Referrer-Policy', 'no-referrer');
         headers.set('X-Content-Type-Options', 'nosniff');
         headers.set('X-Frame-Options', 'DENY');
         if (request.method === 'HEAD') return new Response(null, { status: 200, headers });
         if (path === '/' || path === '/about' || path === '/support') {
           const signedInUser = await optionalUser(request, env);
+          headers.set('Vary', 'Cookie');
           if (signedInUser && path !== '/') {
             headers.set('Cache-Control', 'private, no-store');
-            headers.set('Vary', 'Cookie');
           }
           const html = injectSiteHeader(await asset.text(), path, { signedIn: Boolean(signedInUser), user: signedInUser });
           return new Response(html, { status: 200, headers });

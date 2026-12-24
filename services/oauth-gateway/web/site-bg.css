@@ -1,0 +1,32 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@source "./GradientASCII.tsx";
+@source "./Layout.tsx";
+@source "./site-bg.tsx";
+
+html {
+  background: #09060f;
+}
+
+body {
+  background: transparent;
+}
+
+:where(body > :not(#site-bg):not(script):not(style)) {
+  position: relative;
+  z-index: 1;
+}
+
+#site-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: #09060f;
+}
+
+.site-bg-scrim {
+  background: radial-gradient(ellipse at 50% 25%, rgba(9, 6, 15, 0.22), rgba(9, 6, 15, 0.64));
+}

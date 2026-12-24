@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { SiteLayout } from './Layout.tsx';
 import './app.css';
 
 const installCommands = ['node ./bin/stealth-commander.js install', 'node ./bin/stealth-commander.js doctor'];
@@ -58,7 +59,8 @@ export function App() {
   const [setupOpen, setSetupOpen] = useState(window.location.hash === '#setup');
   const [selectedStep, setSelectedStep] = useState(window.location.hash === '#setup' ? 'windows' : 'account');
   const tabRefs = useRef([]);
-  const [sessionState, setSessionState] = useState('checking');
+  const hasServerSession = typeof document !== 'undefined' && Boolean(document.getElementById('profileMenu'));
+  const [sessionState, setSessionState] = useState(hasServerSession ? 'authenticated' : 'checking');
   const [announcement, setAnnouncement] = useState('');
   const activeCheck = useRef(null);
   const endpoint = new URL('/mcp', window.location.origin).href;
@@ -137,7 +139,7 @@ export function App() {
   const signedIn = sessionState === 'authenticated';
   const primaryHref = signedIn ? '/dashboard' : '/sign-up';
   const primaryLabel = signedIn ? 'Open dashboard' : 'Get started';
-  return <div className="command-app">
+  return <SiteLayout className="command-app">
     <main className="landing-main">
       <section className="hero" aria-labelledby="hero-title">
         <h1 id="hero-title">Delegate work to your <span>Windows desktop.</span></h1>
@@ -171,8 +173,21 @@ export function App() {
     </main>
     <SetupDialog open={setupOpen} onClose={() => setSetupOpen(false)} onActivity={record} />
     <span className="sr-only" aria-live="polite">{announcement}</span>
-  </div>;
+  </SiteLayout>;
 }
 
-const root = document.getElementById('root');
-if (root) createRoot(root).render(<App />);
+let activeRoot = null;
+function mountApp() {
+  const root = document.getElementById('root');
+  if (!root) return;
+  activeRoot?.unmount();
+  activeRoot = createRoot(root);
+  activeRoot.render(<App />);
+}
+function unmountApp() {
+  activeRoot?.unmount();
+  activeRoot = null;
+}
+window.__stealthRoutes = window.__stealthRoutes || {};
+window.__stealthRoutes['/'] = { mount: mountApp, unmount: unmountApp };
+mountApp();

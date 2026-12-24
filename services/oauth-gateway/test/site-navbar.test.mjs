@@ -48,6 +48,9 @@ test('injectSiteHeader injects navbar styles once and leaves non-page payloads u
     const source = await readFile(new URL(file, import.meta.url), 'utf8');
     const rendered = injectSiteHeader(source, '/about');
     assert.ok(rendered.includes('data-site-navbar'), `${file} must receive navbar CSS`);
+    assert.ok(rendered.includes('id="site-bg"'), `${file} must receive global layout background host`);
+    assert.ok(rendered.includes('/site-bg.css'), `${file} must receive global layout background CSS`);
+    assert.ok(rendered.includes('/site-bg.js'), `${file} must receive global layout background script`);
     assert.equal(rendered.includes('<!-- SITE_HEADER -->'), false, `${file} must replace header marker`);
   }
 });
