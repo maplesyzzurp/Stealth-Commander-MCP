@@ -11,7 +11,6 @@ export const SITE_BACKGROUND_PROPS: GradientASCIIProps = {
   gradientOpacity: 0.78,
   glow: 0.2,
   grain: 0.06,
-  intro: false,
   mouseInteraction: true,
   clickEffect: 'wave'
 };
