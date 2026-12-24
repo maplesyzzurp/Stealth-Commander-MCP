@@ -1,80 +1,1144 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="author" content="nexusmap.ai">
-<link rel="icon" type="image/png" href="/icon.png">
-<title>Stealth Commander | Control Center</title>
-<link rel="stylesheet" href="/dashboard-flow.css">
-<style>
-:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;background:#09060f;color:#f0e9f8;--bg:#09060f;--panel:#110c19;--border:#30213e;--muted:#aca1bd;--accent:#a855f7;--magenta:#ec4899;--mono:ui-monospace,"Cascadia Code",Consolas,monospace}
-*{box-sizing:border-box}body{margin:0;min-width:320px}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}button,a{touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #c582ff;outline-offset:4px}::selection{background:#622886;color:#fff}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:18px 24px;padding:18px 28px 0;background:#0f0a16;border-bottom:1px solid var(--border)}.brand{display:flex;align-items:center;gap:11px;min-width:0;font-weight:650;font-size:18px;letter-spacing:-.035em}.brand-home{display:inline-flex;padding:5px;background:#f3eef8;border-radius:9px;flex-shrink:0}.brand-home img{width:34px;height:34px;object-fit:contain}.brand-copy{min-width:0}.brand-copy>span{display:block;max-width:310px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.brand-copy small{display:block;font:8px/1.4 var(--mono);color:#9f8bb1;letter-spacing:.12em;margin-top:5px}.dot{width:7px;height:7px;flex-shrink:0;border-radius:2px;background:#f85149;box-shadow:0 0 8px #f8514933}.dot.connected{background:#3fb950;box-shadow:0 0 8px #3fb95044}.nav{order:3;display:flex;gap:22px;flex-basis:100%;overflow:auto;scrollbar-width:thin}.tab{background:transparent;color:#a99ab9;border:0;border-bottom:2px solid transparent;padding:13px 2px 15px;border-radius:0;font-size:11px;font-weight:500;white-space:nowrap;flex-shrink:0;cursor:pointer}.tab.active{background:transparent;color:#e0b4ff;border-color:#b55cff}.tab:hover{color:#f0d7ff;background:transparent}.tab #acctBadge{display:none}.pills{margin-left:auto;display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-size:11px}.pills #acctBtn{max-width:200px;overflow:hidden;display:block;text-overflow:ellipsis;white-space:nowrap}.pills #tstatus{font:8px/1.4 var(--mono);max-width:150px}.pills #openDash{min-height:34px}.header-copy-endpoint{display:none!important}
-.dashboard-main{max-width:1640px;padding:26px 28px 20px;margin:0 auto}.view{display:none;min-width:0}.view.active{display:block}.view-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 0 23px}.view-heading .eyebrow{font:9px/1.4 var(--mono);letter-spacing:.12em;color:#cc8dff}.view-heading h1{margin:10px 0 7px;font-size:29px;line-height:1.2;letter-spacing:-.045em;font-weight:550}.view-heading p{margin:0;color:#a898ba;font-size:12px;line-height:1.6}.view-heading-label{font:9px/1.5 var(--mono);color:#9b87ae;letter-spacing:.06em}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:7px;overflow:hidden;margin-bottom:20px}.kpi{min-width:0;background:#110c19;padding:17px 19px}.kpi .lbl{font:8px/1.5 var(--mono);color:#a18db4;text-transform:uppercase;letter-spacing:.08em}.kpi .val{font-size:18px;font-weight:550;line-height:1.4;margin-top:7px;overflow-wrap:anywhere;letter-spacing:-.025em}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;margin-bottom:16px}.panel{min-width:0;background:var(--panel);border:1px solid var(--border);border-radius:7px;padding:19px;display:flex;flex-direction:column;gap:14px;overflow:auto}.panel h3{margin:0;font-size:10px;line-height:1.6;text-transform:uppercase;letter-spacing:.07em;color:#bd9ed4;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.panel p{font-size:12px;line-height:1.8;margin:0;color:#b6a6c4}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pill{padding:4px 8px;border-radius:4px;background:#1b1225;border:1px solid #3d2950;color:#bda5cf;font:9px/1.4 var(--mono)}.pill.ok{background:#291539;border-color:#70418f;color:#dbb1f8}.pill.warn{background:#251024;border-color:#70315f;color:#e8a4ce}
-input,select{flex:1;min-width:130px;max-width:100%;background:#0b0711;border:1px solid #483054;color:#f0e9f8;padding:10px 11px;border-radius:5px;font-size:12px}input::placeholder{color:#84748f}button,a.btn{background:#a855f7;color:#10051d;border:1px solid #a855f7;padding:9px 12px;min-height:34px;border-radius:5px;font-size:11px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background .15s,border-color .15s}button:hover,a.btn:hover{background:#bd6bff;border-color:#bd6bff}button.sec,a.btn.sec{background:#1b1127;border:1px solid #443052;color:#d5c4e3}button.sec:hover,a.btn.sec:hover{background:#2b183a;border-color:#81549d}button.danger{background:#2b1028;border:1px solid #853567;color:#f7a6d4}button.danger:hover{background:#451535;border-color:#c64c94}button.ok{background:#6e2b9e;border-color:#9f57cf;color:#f5e9ff}button:disabled,select:disabled{opacity:.5;cursor:not-allowed}pre,code.blk{display:block;margin:0;padding:12px;background:#0a0610;border:1px solid #32203f;border-radius:5px;font-size:11px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;color:#d7b1f2;font-family:var(--mono);line-height:1.8}.card{min-width:0;background:#110c19;border:1px solid var(--border);border-radius:7px;overflow:hidden}.card-hd{display:flex;justify-content:space-between;align-items:center;padding:13px;font-size:12px;font-weight:550;border-bottom:1px solid var(--border)}.card img{width:100%;display:block;background:#07050a;aspect-ratio:16/10;object-fit:contain}.meta{padding:10px 13px;font:9px/1.5 var(--mono);color:#a898b8;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.6}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid #2a1b36;overflow-wrap:anywhere}th{color:#947fa8;font:8px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.06em}td .row{min-width:120px}.dashboard-footer{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--border);padding:16px 28px;color:#8f7b9f;font:8px/1.5 var(--mono);letter-spacing:.06em}.dashboard-footer a{color:#c49bdc;text-decoration:none}.dashboard-footer nav{display:flex;gap:20px}#toast{position:fixed;bottom:20px;right:20px;max-width:calc(100vw - 40px);background:#37174c;border:1px solid #a855f7;color:#f6e6ff;padding:12px 17px;border-radius:7px;font-size:12px;display:none;z-index:99;box-shadow:0 8px 30px #0007}#setupBanner{margin:20px 28px;max-width:1584px;border-color:#693b86!important;background:#160c20!important}#authModal{background:#09040ed9!important;backdrop-filter:blur(5px)}#authModal>.panel{border-color:#9156b8!important}#authModal .panel h3{font-size:11px}.flow-fallback{padding:38px;color:var(--muted);font-size:13px;border:1px solid var(--border);border-radius:7px;margin-bottom:20px}.flow-fallback button{margin-top:16px}.section-title{margin:0 0 20px;font-size:26px;letter-spacing:-.04em;font-weight:550}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(max-width:1050px){header{gap:16px}.brand{font-size:16px}.pills #tstatus{display:none}.dashboard-main{padding:24px 22px}.view-heading-label{display:none}.nav{gap:19px}.pills #acctBtn{max-width:160px}.kpi{padding:16px}.kpi .val{font-size:15px}}
-@media(max-width:760px){header{padding:16px 16px 0;gap:14px}.brand{font-size:16px;gap:8px}.brand-home img{width:30px;height:30px}.brand-copy>span{max-width:220px}.brand-copy small{font-size:7px}.pills{gap:7px;flex-basis:100%;margin-left:0}.pills #acctBtn{max-width:none;flex:1;text-align:left}.pills #acctDeviceSelect{flex-basis:100%;max-width:none!important}.nav{gap:20px}.tab{font-size:10px;padding-block:11px 14px}.dashboard-main{padding:23px 16px 15px}.view-heading{margin-bottom:19px}.view-heading h1{font-size:26px}.view-heading p{font-size:11px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:16px}.kpi{padding:15px}.kpi .lbl{font-size:7px}.kpi .val{font-size:15px}.panel{padding:16px}.panel h3{font-size:9px;align-items:flex-start}.panel h3 .row{width:100%}.panel h3 .row button{font-size:10px;flex:1}table{font-size:10px}th,td{padding:10px 7px}th{font-size:7px}.dashboard-footer{padding:16px;flex-direction:column;gap:11px}.dashboard-footer nav{gap:20px}#setupBanner{margin:16px}.section-title{font-size:24px}button,a.btn{font-size:10px}input,select{font-size:16px}.panel table{display:block;overflow-x:auto}#acctEmailVal{overflow-wrap:anywhere}.row>label{max-width:100%}.grid{gap:14px}.pills #killTunBtn{flex-basis:100%}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-.header-github{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:38px;min-height:38px;padding:8px 10px;margin-left:auto;border:1px solid #443052;border-radius:6px;color:#e6d6f1;text-decoration:none;font-size:11px;font-weight:600;flex-shrink:0}.header-github svg{width:20px;height:20px;fill:currentColor}.header-github:hover{color:#fff;border-color:#a855f7;background:#261336}.pills{margin-left:0}.pills #acctBtn,.pills #acctBtn.ok{background:transparent;border-color:#443052;color:#c9b4d9;font-weight:500}.device-tools{border:1px solid var(--border);border-radius:7px;background:var(--panel);overflow:hidden;margin-bottom:16px}.device-tools>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 19px;cursor:pointer;list-style:none;color:#cdb5df;font-size:12px;font-weight:500}.device-tools>summary::-webkit-details-marker{display:none}.device-tools>summary::after{content:'+';color:#c084fc;font:20px/1 var(--mono)}.device-tools[open]>summary::after{content:'−'}.device-tools>summary:focus-visible{outline:2px solid #c582ff;outline-offset:-5px}.device-tools>summary small{display:block;margin-top:5px;font:9px/1.4 var(--mono);color:#9482a4}.device-tools>.panel{border:0;border-top:1px solid var(--border);border-radius:0}.device-tools .device-actions{justify-content:flex-start}.device-tools .device-actions button{font-size:10px}.device-tools .device-actions #killTunBtn{flex-basis:auto}body[data-view="devices"] #setupBanner{display:none!important}
-@media(max-width:760px){.header-github{padding:8px;min-width:38px;min-height:38px}.header-github span{display:none}.device-tools>summary{padding:16px}.device-tools>summary small{font-size:8px}.device-tools .device-actions button{flex:1 1 140px}.pills #acctBtn{min-width:0}.pills{margin-left:0}}
-#setupBanner{display:none!important}summary{cursor:pointer}#manualClientSetup>summary{font-size:13px;color:#d8b1f2;padding:4px 0}
-#view-devices>.kpis,.pills #tstatus{display:none}.advanced-settings{margin:16px 0;border:1px solid #44304e;border-radius:5px;background:#100c16f5;overflow:hidden}.advanced-settings>summary{padding:18px 22px;font-size:16px;color:#d7b4ed}.advanced-settings>.panel{border:0;border-top:1px solid #44304e;border-radius:0}.advanced-settings>.grid{padding:16px;margin:0}
-body{background:linear-gradient(90deg,#09060f33,#09060fe8 22%,#09060fe8 78%,#09060f33),url('/jdm-stickerwall.png') center top/1600px auto repeat-y,#09060f;font-size:16px;line-height:1.6}header{background:#0d0912f5;padding:22px 32px 0}.brand{font-size:22px}.brand-home img{width:40px;height:40px}.tab{font-size:14px;padding:16px 3px 18px}.nav{gap:26px}.pills{font-size:14px}.pills #acctBtn{max-width:260px}.pills #tstatus{font-size:11px}.dashboard-main{padding:34px 32px 26px}.view-heading h1,.section-title{font-size:34px}.panel{background:#100c16f8;padding:26px;gap:18px}.panel h3{font-size:14px;letter-spacing:.025em;text-transform:none}.panel>p{font-size:15px!important;line-height:1.75}.panel summary{font-size:16px;padding:6px 0}.panel details>p{font-size:14px;line-height:1.75}button,a.btn{font-size:14px;min-height:44px;padding:11px 16px}.header-github{font-size:14px;min-height:44px}input,select{font-size:16px;min-height:44px;padding:11px 13px}.row>label{font-size:14px!important}pre,code.blk{font-size:13px;padding:16px}.kpi{padding:22px}.kpi .lbl{font-size:11px}.kpi .val{font-size:22px}table{font-size:14px}th{font-size:11px}th,td{padding:14px 12px}.pill{font-size:11px}.device-tools>summary{font-size:16px;padding:20px 24px}.device-tools .device-actions button{font-size:14px}.dashboard-footer{background:#0d0912f5;font-size:12px;padding:22px 32px}#toast{font-size:14px}.card-hd{font-size:16px}.meta{font-size:12px}
-@media(max-width:760px){body{background-size:auto,900px auto}.dashboard-main{padding:26px 18px}.brand{font-size:18px}.brand-home img{width:34px;height:34px}header{padding:18px 18px 0}.tab{font-size:13px}.nav{gap:22px}.panel{padding:20px}.panel h3{font-size:14px}button,a.btn{font-size:14px;min-height:44px}.view-heading h1,.section-title{font-size:30px}.kpi{padding:18px}.kpi .val{font-size:20px}.kpi .lbl{font-size:10px}table{font-size:13px}th{font-size:10px}pre,code.blk{font-size:12px}.dashboard-footer{padding:20px 18px}.device-tools>summary{font-size:16px}.pills #acctBtn{max-width:none}.panel h3 .row button{font-size:13px}}
-body{background-image:linear-gradient(#09060fa6,#09060fa6),url('/jdm-stickerwall.png');background-size:auto,cover;background-repeat:no-repeat;background-position:center;background-attachment:fixed}
-</style></head><body data-view="devices">
-<header>
-  <div class="brand"><a class="brand-home" id="brandHome" href="/" aria-label="Stealth Commander home"><img src="/icon.png" width="28" height="28" alt=""></a><span class="dot" id="hdot" data-state="disconnected" role="status" aria-label="Site connection not confirmed" title="Site connection not confirmed"></span><div class="brand-copy"><span id="host">Stealth Commander</span></div></div>
-  <a class="header-github" href="https://github.com/maplesyzzurp/Stealth-Commander-MCP" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="Open GitHub repository"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.7.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg><span>GitHub</span></a>
-  <nav class="nav">
-    <button class="tab active" data-tab="devices" onclick="showTab('devices',this)">Overview</button>
-    <button class="tab" data-tab="connect" onclick="showTab('connect',this)">Connect AI / MCP</button>
-    <button class="tab" data-tab="live" onclick="showTab('live',this)">Live Desktops (<span id="dcount">-</span>)</button>
-    <button class="tab" data-tab="usage" onclick="showTab('usage',this)">Usage & Logs</button>
-    <button class="tab" data-tab="settings" onclick="showTab('settings',this)">Settings</button>
-    <button class="tab" id="acctTabBtn" data-tab="account" onclick="showTab('account',this)">Account<span id="acctBadge">Sign In</span></button>
-  </nav>
-  <div class="pills">
-    <select id="acctDeviceSelect" style="display:none;max-width:210px;padding:4px 8px;font-size:11px" onchange="switchAccountDevice(this.value)"></select>
-    <button class="sec" id="acctBtn" onclick="openAuthModal()">Sign In / Account</button>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1" />
+    <meta
+      name="author"
+      content="nexusmap.ai" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="/icon.png" />
+    <title>Stealth Commander | Control Center</title>
+    <link
+      rel="stylesheet"
+      href="/dashboard-flow.css" />
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background: #09060f;
+        color: #f0e9f8;
+        --bg: #09060f;
+        --panel: #110c19;
+        --border: #30213e;
+        --muted: #aca1bd;
+        --accent: #a855f7;
+        --magenta: #ec4899;
+        --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-width: 320px;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button,
+      a,
+      input,
+      select {
+        -webkit-tap-highlight-color: transparent;
+      }
+      button,
+      a {
+        touch-action: manipulation;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 2px solid #c582ff;
+        outline-offset: 4px;
+      }
+      ::selection {
+        background: #622886;
+        color: #fff;
+      }
+      .workspace-bar-inner {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 20px;
+      }
+      .workspace-bar {
+        background: #0f0a16f5;
+        border-bottom: 1px solid var(--border);
+      }
+      .workspace-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-left: auto;
+        padding: 6px 0;
+      }
+      .workspace-host {
+        font: 11px/1.2 var(--mono);
+        color: #9f8bb1;
+        white-space: nowrap;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: #f85149;
+        box-shadow: 0 0 8px #f8514933;
+      }
+      .dot.connected {
+        background: #3fb950;
+        box-shadow: 0 0 8px #3fb95044;
+      }
+      .workspace-bar-inner .nav {
+        display: flex;
+        gap: 22px;
+        overflow: auto;
+        scrollbar-width: thin;
+      }
+      .tab {
+        background: transparent;
+        color: #a99ab9;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        padding: 13px 2px 15px;
+        border-radius: 0;
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+      }
+      .tab.active {
+        background: transparent;
+        color: #e0b4ff;
+        border-color: #b55cff;
+      }
+      .tab:hover {
+        color: #f0d7ff;
+        background: transparent;
+      }
+      .tab #acctBadge {
+        display: none;
+      }
+      .pills {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+        flex-wrap: wrap;
+        font-size: 11px;
+      }
+      .pills #tstatus {
+        display: none;
+      }
+      .dashboard-main {
+        max-width: 1640px;
+        padding: 26px 28px 20px;
+        margin: 0 auto;
+      }
+      .view {
+        display: none;
+        min-width: 0;
+      }
+      .view.active {
+        display: block;
+      }
+      .view-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin: 0 0 23px;
+      }
+      .view-heading .eyebrow {
+        font: 9px/1.4 var(--mono);
+        letter-spacing: 0.12em;
+        color: #cc8dff;
+      }
+      .view-heading h1 {
+        margin: 10px 0 7px;
+        font-size: 29px;
+        line-height: 1.2;
+        letter-spacing: -0.045em;
+        font-weight: 550;
+      }
+      .view-heading p {
+        margin: 0;
+        color: #a898ba;
+        font-size: 12px;
+        line-height: 1.6;
+      }
+      .view-heading-label {
+        font: 9px/1.5 var(--mono);
+        color: #9b87ae;
+        letter-spacing: 0.06em;
+      }
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1px;
+        background: var(--border);
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        overflow: hidden;
+        margin-bottom: 20px;
+      }
+      .kpi {
+        min-width: 0;
+        background: #110c19;
+        padding: 17px 19px;
+      }
+      .kpi .lbl {
+        font: 8px/1.5 var(--mono);
+        color: #a18db4;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .kpi .val {
+        font-size: 18px;
+        font-weight: 550;
+        line-height: 1.4;
+        margin-top: 7px;
+        overflow-wrap: anywhere;
+        letter-spacing: -0.025em;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+      .panel {
+        min-width: 0;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        padding: 19px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        overflow: auto;
+      }
+      .panel h3 {
+        margin: 0;
+        font-size: 10px;
+        line-height: 1.6;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: #bd9ed4;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .panel p {
+        font-size: 12px;
+        line-height: 1.8;
+        margin: 0;
+        color: #b6a6c4;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .pill {
+        padding: 4px 8px;
+        border-radius: 4px;
+        background: #1b1225;
+        border: 1px solid #3d2950;
+        color: #bda5cf;
+        font: 9px/1.4 var(--mono);
+      }
+      .pill.ok {
+        background: #291539;
+        border-color: #70418f;
+        color: #dbb1f8;
+      }
+      .pill.warn {
+        background: #251024;
+        border-color: #70315f;
+        color: #e8a4ce;
+      }
+      input,
+      select {
+        flex: 1;
+        min-width: 130px;
+        max-width: 100%;
+        background: #0b0711;
+        border: 1px solid #483054;
+        color: #f0e9f8;
+        padding: 10px 11px;
+        border-radius: 5px;
+        font-size: 12px;
+      }
+      input::placeholder {
+        color: #84748f;
+      }
+      button,
+      a.btn {
+        background: #a855f7;
+        color: #10051d;
+        border: 1px solid #a855f7;
+        padding: 9px 12px;
+        min-height: 34px;
+        border-radius: 5px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        transition:
+          background 0.15s,
+          border-color 0.15s;
+      }
+      button:hover,
+      a.btn:hover {
+        background: #bd6bff;
+        border-color: #bd6bff;
+      }
+      button.sec,
+      a.btn.sec {
+        background: #1b1127;
+        border: 1px solid #443052;
+        color: #d5c4e3;
+      }
+      button.sec:hover,
+      a.btn.sec:hover {
+        background: #2b183a;
+        border-color: #81549d;
+      }
+      button.danger {
+        background: #2b1028;
+        border: 1px solid #853567;
+        color: #f7a6d4;
+      }
+      button.danger:hover {
+        background: #451535;
+        border-color: #c64c94;
+      }
+      button.ok {
+        background: #6e2b9e;
+        border-color: #9f57cf;
+        color: #f5e9ff;
+      }
+      button:disabled,
+      select:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      pre,
+      code.blk {
+        display: block;
+        margin: 0;
+        padding: 12px;
+        background: #0a0610;
+        border: 1px solid #32203f;
+        border-radius: 5px;
+        font-size: 11px;
+        overflow: auto;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        color: #d7b1f2;
+        font-family: var(--mono);
+        line-height: 1.8;
+      }
+      .card {
+        min-width: 0;
+        background: #110c19;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        overflow: hidden;
+      }
+      .card-hd {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 13px;
+        font-size: 12px;
+        font-weight: 550;
+        border-bottom: 1px solid var(--border);
+      }
+      .card img {
+        width: 100%;
+        display: block;
+        background: #07050a;
+        aspect-ratio: 16/10;
+        object-fit: contain;
+      }
+      .meta {
+        padding: 10px 13px;
+        font: 9px/1.5 var(--mono);
+        color: #a898b8;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 11px;
+        line-height: 1.6;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 11px 10px;
+        border-bottom: 1px solid #2a1b36;
+        overflow-wrap: anywhere;
+      }
+      th {
+        color: #947fa8;
+        font: 8px/1.5 var(--mono);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      td .row {
+        min-width: 120px;
+      }
+      .dashboard-footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        border-top: 1px solid var(--border);
+        padding: 16px 28px;
+        color: #8f7b9f;
+        font: 8px/1.5 var(--mono);
+        letter-spacing: 0.06em;
+      }
+      .dashboard-footer a {
+        color: #c49bdc;
+        text-decoration: none;
+      }
+      .dashboard-footer nav {
+        display: flex;
+        gap: 20px;
+      }
+      #toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        max-width: calc(100vw - 40px);
+        background: #37174c;
+        border: 1px solid #a855f7;
+        color: #f6e6ff;
+        padding: 12px 17px;
+        border-radius: 7px;
+        font-size: 12px;
+        display: none;
+        z-index: 99;
+        box-shadow: 0 8px 30px #0007;
+      }
+      #setupBanner {
+        margin: 20px 28px;
+        max-width: 1584px;
+        border-color: #693b86 !important;
+        background: #160c20 !important;
+      }
+      #authModal {
+        background: #09040ed9 !important;
+        backdrop-filter: blur(5px);
+      }
+      #authModal > .panel {
+        border-color: #9156b8 !important;
+      }
+      #authModal .panel h3 {
+        font-size: 11px;
+      }
+      .flow-fallback {
+        padding: 38px;
+        color: var(--muted);
+        font-size: 13px;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        margin-bottom: 20px;
+      }
+      .flow-fallback button {
+        margin-top: 16px;
+      }
+      .section-title {
+        margin: 0 0 20px;
+        font-size: 26px;
+        letter-spacing: -0.04em;
+        font-weight: 550;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      @media (max-width: 1050px) {
+        .pills #tstatus {
+          display: none;
+        }
+        .dashboard-main {
+          padding: 24px 22px;
+        }
+        .view-heading-label {
+          display: none;
+        }
+        .nav {
+          gap: 19px;
+        }
+        .kpi {
+          padding: 16px;
+        }
+        .kpi .val {
+          font-size: 15px;
+        }
+      }
+      @media (max-width: 760px) {
+        .workspace-bar {
+          padding: 0 16px;
+          gap: 4px 12px;
+        }
+        .workspace-meta {
+          margin-left: 0;
+          width: 100%;
+          padding: 0 0 10px;
+        }
+        .pills #acctDeviceSelect {
+          flex-basis: 100%;
+          max-width: none !important;
+        }
+        .nav {
+          gap: 18px;
+          width: 100%;
+        }
+        .tab {
+          font-size: 12px;
+          padding-block: 11px 13px;
+        }
+        .dashboard-main {
+          padding: 23px 16px 15px;
+        }
+        .view-heading {
+          margin-bottom: 19px;
+        }
+        .view-heading h1 {
+          font-size: 26px;
+        }
+        .view-heading p {
+          font-size: 11px;
+        }
+        .kpis {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          margin-bottom: 16px;
+        }
+        .kpi {
+          padding: 15px;
+        }
+        .kpi .lbl {
+          font-size: 7px;
+        }
+        .kpi .val {
+          font-size: 15px;
+        }
+        .panel {
+          padding: 16px;
+        }
+        .panel h3 {
+          font-size: 9px;
+          align-items: flex-start;
+        }
+        .panel h3 .row {
+          width: 100%;
+        }
+        .panel h3 .row button {
+          font-size: 10px;
+          flex: 1;
+        }
+        table {
+          font-size: 10px;
+        }
+        th,
+        td {
+          padding: 10px 7px;
+        }
+        th {
+          font-size: 7px;
+        }
+        .dashboard-footer {
+          padding: 16px;
+          flex-direction: column;
+          gap: 11px;
+        }
+        .dashboard-footer nav {
+          gap: 20px;
+        }
+        #setupBanner {
+          margin: 16px;
+        }
+        .section-title {
+          font-size: 24px;
+        }
+        button,
+        a.btn {
+          font-size: 10px;
+        }
+        input,
+        select {
+          font-size: 16px;
+        }
+        .panel table {
+          display: block;
+          overflow-x: auto;
+        }
+        #acctEmailVal {
+          overflow-wrap: anywhere;
+        }
+        .row > label {
+          max-width: 100%;
+        }
+        .grid {
+          gap: 14px;
+        }
+        .pills #killTunBtn {
+          flex-basis: 100%;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto !important;
+          transition: none !important;
+        }
+      }
+      .device-tools {
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        background: var(--panel);
+        overflow: hidden;
+        margin-bottom: 16px;
+      }
+      .device-tools > summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 17px 19px;
+        cursor: pointer;
+        list-style: none;
+        color: #cdb5df;
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .device-tools > summary::-webkit-details-marker {
+        display: none;
+      }
+      .device-tools > summary::after {
+        content: "+";
+        color: #c084fc;
+        font: 20px/1 var(--mono);
+      }
+      .device-tools[open] > summary::after {
+        content: "−";
+      }
+      .device-tools > summary:focus-visible {
+        outline: 2px solid #c582ff;
+        outline-offset: -5px;
+      }
+      .device-tools > summary small {
+        display: block;
+        margin-top: 5px;
+        font: 9px/1.4 var(--mono);
+        color: #9482a4;
+      }
+      .device-tools > .panel {
+        border: 0;
+        border-top: 1px solid var(--border);
+        border-radius: 0;
+      }
+      .device-tools .device-actions {
+        justify-content: flex-start;
+      }
+      .device-tools .device-actions button {
+        font-size: 10px;
+      }
+      .device-tools .device-actions #killTunBtn {
+        flex-basis: auto;
+      }
+      body[data-view="devices"] #setupBanner {
+        display: none !important;
+      }
+      @media (max-width: 760px) {
+        .device-tools > summary {
+          padding: 16px;
+        }
+        .device-tools > summary small {
+          font-size: 8px;
+        }
+        .device-tools .device-actions button {
+          flex: 1 1 140px;
+        }
+      }
+      #setupBanner {
+        display: none !important;
+      }
+      summary {
+        cursor: pointer;
+      }
+      #manualClientSetup > summary {
+        font-size: 13px;
+        color: #d8b1f2;
+        padding: 4px 0;
+      }
+      #view-devices > .kpis,
+      .pills #tstatus {
+        display: none;
+      }
+      .advanced-settings {
+        margin: 16px 0;
+        border: 1px solid #44304e;
+        border-radius: 5px;
+        background: #100c16f5;
+        overflow: hidden;
+      }
+      .advanced-settings > summary {
+        padding: 18px 22px;
+        font-size: 16px;
+        color: #d7b4ed;
+      }
+      .advanced-settings > .panel {
+        border: 0;
+        border-top: 1px solid #44304e;
+        border-radius: 0;
+      }
+      .advanced-settings > .grid {
+        padding: 16px;
+        margin: 0;
+      }
+      body {
+        background:
+          linear-gradient(
+            90deg,
+            #09060f33,
+            #09060fe8 22%,
+            #09060fe8 78%,
+            #09060f33
+          ),
+          url("/jdm-stickerwall.png") center top/1600px auto repeat-y,
+          #09060f;
+        font-size: 16px;
+        line-height: 1.6;
+      }
+      .tab {
+        font-size: 14px;
+        padding: 15px 3px 16px;
+      }
+      .nav {
+        gap: 24px;
+      }
+      .dashboard-main {
+        padding: 34px 32px 26px;
+      }
+      .view-heading h1,
+      .section-title {
+        font-size: 34px;
+      }
+      .panel {
+        background: #100c16f8;
+        padding: 26px;
+        gap: 18px;
+      }
+      .panel h3 {
+        font-size: 14px;
+        letter-spacing: 0.025em;
+        text-transform: none;
+      }
+      .panel > p {
+        font-size: 15px !important;
+        line-height: 1.75;
+      }
+      .panel summary {
+        font-size: 16px;
+        padding: 6px 0;
+      }
+      .panel details > p {
+        font-size: 14px;
+        line-height: 1.75;
+      }
+      button,
+      a.btn {
+        font-size: 14px;
+        min-height: 44px;
+        padding: 11px 16px;
+      }
+      input,
+      select {
+        font-size: 16px;
+        min-height: 44px;
+        padding: 11px 13px;
+      }
+      .row > label {
+        font-size: 14px !important;
+      }
+      pre,
+      code.blk {
+        font-size: 13px;
+        padding: 16px;
+      }
+      .kpi {
+        padding: 22px;
+      }
+      .kpi .lbl {
+        font-size: 11px;
+      }
+      .kpi .val {
+        font-size: 22px;
+      }
+      table {
+        font-size: 14px;
+      }
+      th {
+        font-size: 11px;
+      }
+      th,
+      td {
+        padding: 14px 12px;
+      }
+      .pill {
+        font-size: 11px;
+      }
+      .device-tools > summary {
+        font-size: 16px;
+        padding: 20px 24px;
+      }
+      .device-tools .device-actions button {
+        font-size: 14px;
+      }
+      .dashboard-footer {
+        background: #0d0912f5;
+        font-size: 12px;
+        padding: 22px 32px;
+      }
+      #toast {
+        font-size: 14px;
+      }
+      .card-hd {
+        font-size: 16px;
+      }
+      .meta {
+        font-size: 12px;
+      }
+      @media (max-width: 760px) {
+        body {
+          background-size:
+            auto,
+            900px auto;
+        }
+        .dashboard-main {
+          padding: 26px 18px;
+        }
+        .tab {
+          font-size: 13px;
+        }
+        .nav {
+          gap: 20px;
+        }
+        .panel {
+          padding: 20px;
+        }
+        .panel h3 {
+          font-size: 14px;
+        }
+        button,
+        a.btn {
+          font-size: 14px;
+          min-height: 44px;
+        }
+        .view-heading h1,
+        .section-title {
+          font-size: 30px;
+        }
+        .kpi {
+          padding: 18px;
+        }
+        .kpi .val {
+          font-size: 20px;
+        }
+        .kpi .lbl {
+          font-size: 10px;
+        }
+        table {
+          font-size: 13px;
+        }
+        th {
+          font-size: 10px;
+        }
+        pre,
+        code.blk {
+          font-size: 12px;
+        }
+        .dashboard-footer {
+          padding: 20px 18px;
+        }
+        .device-tools > summary {
+          font-size: 16px;
+        }
+        .panel h3 .row button {
+          font-size: 13px;
+        }
+      }
+      body {
+        background-image:
+          linear-gradient(#09060fa6, #09060fa6), url("/jdm-stickerwall.png");
+        background-size: auto, cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-attachment: fixed;
+      }
+    </style>
+  </head>
+  <body data-view="devices">
+    <!-- SITE_HEADER -->
+    <div class="workspace-bar">
+      <div class="workspace-bar-inner">
+        <nav
+          class="nav"
+          aria-label="Dashboard sections">
+          <button
+            class="tab active"
+            data-tab="devices"
+            onclick="showTab('devices', this)">
+            Overview
+          </button>
+          <button
+            class="tab"
+            data-tab="connect"
+            onclick="showTab('connect', this)">
+            Connect AI / MCP
+          </button>
+          <button
+            class="tab"
+            data-tab="live"
+            onclick="showTab('live', this)">
+            Live Desktops (<span id="dcount">-</span>)
+          </button>
+          <button
+            class="tab"
+            data-tab="usage"
+            onclick="showTab('usage', this)">
+            Usage & Logs
+          </button>
+          <button
+            class="tab"
+            data-tab="settings"
+            onclick="showTab('settings', this)">
+            Settings
+          </button>
+          <button
+            class="tab"
+            id="acctTabBtn"
+            data-tab="account"
+            onclick="showTab('account', this)">
+            Account<span id="acctBadge">Sign In</span>
+          </button>
+        </nav>
+        <div class="workspace-meta pills">
+          <span
+            id="host"
+            class="workspace-host"
+            >Stealth Commander</span
+          >
+          <select
+            id="acctDeviceSelect"
+            style="
+              display: none;
+              max-width: 210px;
+              padding: 4px 8px;
+              font-size: 11px;
+            "
+            onchange="switchAccountDevice(this.value)"></select>
+          <span
+            class="pill"
+            id="tstatus"
+            >CHECKING PC</span
+          >
+        </div>
+      </div>
+    </div>
+    <main class="dashboard-main">
+      <section
+        id="view-devices"
+        class="view active">
+        <div class="view-heading"><h1>Your workspace.</h1></div>
+        <div id="dashboard-flow-root">
+          <div class="flow-fallback">
+            <button
+              onclick="
+                showTab('account', document.getElementById('acctTabBtn'))
+              ">
+              Manage paired PCs
+            </button>
+          </div>
+        </div>
+        <div class="kpis">
+          <div class="kpi">
+            <div class="lbl">Host Device</div>
+            <div
+              class="val"
+              id="k-host">
+              —
+            </div>
+          </div>
+          <div class="kpi">
+            <div class="lbl">Security Mode</div>
+            <div
+              class="val"
+              id="k-tun">
+              Not checked
+            </div>
+          </div>
+          <div class="kpi">
+            <div class="lbl">Active Hidden Desktops</div>
+            <div
+              class="val"
+              id="k-desk">
+              Not checked
+            </div>
+          </div>
+          <div class="kpi">
+            <div class="lbl">Configured Local AI Clients</div>
+            <div
+              class="val"
+              id="k-cli">
+              Not checked
+            </div>
+          </div>
+        </div>
+        <details
+          class="device-tools"
+          id="deviceTools">
+          <summary><span>Device controls</span></summary>
+          <div class="panel">
+            <div class="row device-actions">
+              <button
+                class="danger"
+                onclick="act('stop_tunnel')">
+                Lock Local-Only (Stop Tunnel)</button
+              ><button
+                class="sec"
+                onclick="act('reconnect_tunnel')">
+                Enable Temp Tunnel</button
+              ><button onclick="act('launch_chrome')">
+                + New Chrome Desktop</button
+              ><button
+                class="sec"
+                onclick="act('launch_notepad')">
+                + New Native Desktop</button
+              ><button
+                class="sec"
+                id="openDash"
+                onclick="
+                  showTab('live', document.querySelector('[data-tab=live]'))
+                ">
+                Live desktops <span aria-hidden="true">&#8599;</span></button
+              ><button
+                class="danger"
+                id="killTunBtn"
+                style="display: none"
+                onclick="act('stop_tunnel')">
+                Kill Public Tunnel (Lock Local)
+              </button>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Device / Node</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                  <th>Telemetry / Endpoint</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="devTable"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
 
-    <span class="pill" id="tstatus">CHECKING PC</span>
-    <button class="sec header-copy-endpoint" onclick="copyText(document.getElementById('mcpUrlCode').textContent,'Copied /mcp URL!')">Copy /mcp URL</button>
-  </div>
-</header>
-<main class="dashboard-main">
-<section id="view-devices" class="view active">
-  <div class="view-heading"><h1>Your workspace.</h1></div>
-  <div id="dashboard-flow-root"><div class="flow-fallback"><button onclick="showTab('account',document.getElementById('acctTabBtn'))">Manage paired PCs</button></div></div>
-  <div class="kpis">
-    <div class="kpi"><div class="lbl">Host Device</div><div class="val" id="k-host">—</div></div>
-    <div class="kpi"><div class="lbl">Security Mode</div><div class="val" id="k-tun">Not checked</div></div>
-    <div class="kpi"><div class="lbl">Active Hidden Desktops</div><div class="val" id="k-desk">Not checked</div></div>
-    <div class="kpi"><div class="lbl">Configured Local AI Clients</div><div class="val" id="k-cli">Not checked</div></div>
-  </div>
-  <details class="device-tools" id="deviceTools">
-    <summary><span>Device controls</span></summary>
-  <div class="panel">
-    <div class="row device-actions"><button class="danger" onclick="act('stop_tunnel')">Lock Local-Only (Stop Tunnel)</button><button class="sec" onclick="act('reconnect_tunnel')">Enable Temp Tunnel</button><button onclick="act('launch_chrome')">+ New Chrome Desktop</button><button class="sec" onclick="act('launch_notepad')">+ New Native Desktop</button><button class="sec" id="openDash" onclick="showTab('live',document.querySelector('[data-tab=live]'))">Live desktops <span aria-hidden="true">&#8599;</span></button><button class="danger" id="killTunBtn" style="display:none" onclick="act('stop_tunnel')">Kill Public Tunnel (Lock Local)</button></div>
-    <table>
-      <thead><tr><th>Device / Node</th><th>Type</th><th>Status</th><th>Telemetry / Endpoint</th><th>Actions</th></tr></thead>
-      <tbody id="devTable"></tbody>
-    </table>
-  </div>
-  </details>
-</section>
-
-<section id="view-connect" class="view">
-  <h1 class="section-title">Connect your assistant.</h1>
-  <div class="grid">
-  <div class="panel">
-    <h3><span>Connect with your account</span><button class="sec" onclick="copyText(document.getElementById('mcpUrlCode').textContent,'Copied Remote MCP URL!')">Copy URL</button></h3>
-    <p>Add this MCP URL in your assistant, sign in with OAuth, and choose your paired PC.</p>
-    <code class="blk" id="mcpUrlCode"></code>
-    <p>Your Windows client must be running. No API key is needed for this OAuth connection.</p>
-  </div>
-  <div class="panel">
-    <h3><span>Agent instructions</span><button id="copyAgentMd" onclick="copyText(document.getElementById('agentMdSnippet').textContent,'Copied AGENTS.md instructions.')">Copy AGENTS.md</button></h3>
-    <p>Optional: add these instructions to your project's <code>AGENTS.md</code> after connecting MCP. Keep your existing instructions.</p>
-    <details><summary>Preview instructions</summary><pre id="agentMdSnippet">## Stealth Commander
+      <section
+        id="view-connect"
+        class="view">
+        <h1 class="section-title">Connect your assistant.</h1>
+        <div class="grid">
+          <div class="panel">
+            <h3>
+              <span>Connect with your account</span
+              ><button
+                class="sec"
+                onclick="
+                  copyText(
+                    document.getElementById('mcpUrlCode').textContent,
+                    'Copied Remote MCP URL!',
+                  )
+                ">
+                Copy URL
+              </button>
+            </h3>
+            <p>
+              Add this MCP URL in your assistant, sign in with OAuth, and choose
+              your paired PC.
+            </p>
+            <code
+              class="blk"
+              id="mcpUrlCode"></code>
+            <p>
+              Your Windows client must be running. No API key is needed for this
+              OAuth connection.
+            </p>
+          </div>
+          <div class="panel">
+            <h3>
+              <span>Agent instructions</span
+              ><button
+                id="copyAgentMd"
+                onclick="
+                  copyText(
+                    document.getElementById('agentMdSnippet').textContent,
+                    'Copied AGENTS.md instructions.',
+                  )
+                ">
+                Copy AGENTS.md
+              </button>
+            </h3>
+            <p>
+              Optional: add these instructions to your project's
+              <code>AGENTS.md</code> after connecting MCP. Keep your existing
+              instructions.
+            </p>
+            <details>
+              <summary>Preview instructions</summary>
+              <pre id="agentMdSnippet">
+## Stealth Commander
 
 Use Stealth Commander for authorized work on the selected Windows PC.
 
@@ -86,821 +1150,1972 @@ Use Stealth Commander for authorized work on the selected Windows PC.
 - Stop only the sessions created for the task when finished, unless asked to keep them active. Verify cleanup.
 
 Remote MCP: https://stealthcommander.pages.dev/mcp
-Use OAuth and explicitly select a paired PC. The Windows client must be installed and online. Never put account keys or private connection URLs in this file.</pre></details>
-  </div>
-  </div>
-  <details id="manualClientSetup" class="advanced-settings">
-    <summary>Advanced: local apps and manual configuration</summary>
-    <div class="panel">
-    <h3><span>Local clients on the selected PC</span><button class="sec" onclick="act('sync_clients')">Update supported client configs</button></h3>
-    <p>Setup updates existing Codex, Claude Desktop, Cursor, Windsurf, Factory, and Gemini / Antigravity configuration directories. Restart the client, then check its MCP tools. A configuration entry alone does not confirm a live connection.</p>
-    <table>
-      <thead><tr><th>AI Client / IDE</th><th>Status</th><th>Config Path</th><th>Action</th></tr></thead>
-      <tbody id="cliTable"></tbody>
-    </table>
-  </div>
-  <div class="grid">
-    <div class="panel">
-      <h3><span>Configure an IDE connection</span></h3>
-      <p>These links open an installation prompt in Cursor or VS Code on this computer. Install the approved Windows package globally first. From a source install, use the supported config update above instead.</p>
-      <div class="row">
-        <a class="btn" id="cursorLink" href="#">Open in Cursor</a>
-        <a class="btn sec" id="vscodeLink" href="#">Open in VS Code</a>
-      </div>
-    </div>
-    <div class="panel">
-      <h3><span>Local MCP configuration</span><button class="sec" onclick="copyText(document.getElementById('jsonSnippet').textContent,'Copied JSON config!')">Copy JSON</button></h3>
-      <p>For Claude Desktop, Cursor, Windsurf, or Factory. These manual examples require <code>stealth-commander</code> on PATH from a global install of an approved package archive. Source setup registers supported clients with absolute paths instead. No public npm package is available.</p>
-      <pre id="jsonSnippet">{
+Use OAuth and explicitly select a paired PC. The Windows client must be installed and online. Never put account keys or private connection URLs in this file.</pre
+              >
+            </details>
+          </div>
+        </div>
+        <details
+          id="manualClientSetup"
+          class="advanced-settings">
+          <summary>Advanced: local apps and manual configuration</summary>
+          <div class="panel">
+            <h3>
+              <span>Local clients on the selected PC</span
+              ><button
+                class="sec"
+                onclick="act('sync_clients')">
+                Update supported client configs
+              </button>
+            </h3>
+            <p>
+              Setup updates existing Codex, Claude Desktop, Cursor, Windsurf,
+              Factory, and Gemini / Antigravity configuration directories.
+              Restart the client, then check its MCP tools. A configuration
+              entry alone does not confirm a live connection.
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>AI Client / IDE</th>
+                  <th>Status</th>
+                  <th>Config Path</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="cliTable"></tbody>
+            </table>
+          </div>
+          <div class="grid">
+            <div class="panel">
+              <h3><span>Configure an IDE connection</span></h3>
+              <p>
+                These links open an installation prompt in Cursor or VS Code on
+                this computer. Install the approved Windows package globally
+                first. From a source install, use the supported config update
+                above instead.
+              </p>
+              <div class="row">
+                <a
+                  class="btn"
+                  id="cursorLink"
+                  href="#"
+                  >Open in Cursor</a
+                >
+                <a
+                  class="btn sec"
+                  id="vscodeLink"
+                  href="#"
+                  >Open in VS Code</a
+                >
+              </div>
+            </div>
+            <div class="panel">
+              <h3>
+                <span>Local MCP configuration</span
+                ><button
+                  class="sec"
+                  onclick="
+                    copyText(
+                      document.getElementById('jsonSnippet').textContent,
+                      'Copied JSON config!',
+                    )
+                  ">
+                  Copy JSON
+                </button>
+              </h3>
+              <p>
+                For Claude Desktop, Cursor, Windsurf, or Factory. These manual
+                examples require <code>stealth-commander</code> on PATH from a
+                global install of an approved package archive. Source setup
+                registers supported clients with absolute paths instead. No
+                public npm package is available.
+              </p>
+              <pre id="jsonSnippet">
+{
   "mcpServers": {
     "stealth-commander": {
       "command": "cmd",
       "args": ["/d", "/c", "stealth-commander", "serve"]
     }
   }
-}</pre>
-      <h3><span>Claude Code CLI</span><button class="sec" onclick="copyText(document.getElementById('claudeCliSnippet').textContent,'Copied Claude Code command.')">Copy Claude command</button></h3>
-      <code class="blk" id="claudeCliSnippet">claude mcp add --transport stdio stealth-commander -- cmd /d /c stealth-commander serve</code>
-      <h3><span>Codex CLI</span><button class="sec" onclick="copyText(document.getElementById('codexCliSnippet').textContent,'Copied Codex command.')">Copy Codex command</button></h3>
-      <code class="blk" id="codexCliSnippet">codex mcp add stealth-commander -- cmd /d /c stealth-commander serve</code>
-    </div>
-  </div>
-  </details>
-</section>
+}</pre
+              >
+              <h3>
+                <span>Claude Code CLI</span
+                ><button
+                  class="sec"
+                  onclick="
+                    copyText(
+                      document.getElementById('claudeCliSnippet').textContent,
+                      'Copied Claude Code command.',
+                    )
+                  ">
+                  Copy Claude command
+                </button>
+              </h3>
+              <code
+                class="blk"
+                id="claudeCliSnippet"
+                >claude mcp add --transport stdio stealth-commander -- cmd /d /c
+                stealth-commander serve</code
+              >
+              <h3>
+                <span>Codex CLI</span
+                ><button
+                  class="sec"
+                  onclick="
+                    copyText(
+                      document.getElementById('codexCliSnippet').textContent,
+                      'Copied Codex command.',
+                    )
+                  ">
+                  Copy Codex command
+                </button>
+              </h3>
+              <code
+                class="blk"
+                id="codexCliSnippet"
+                >codex mcp add stealth-commander -- cmd /d /c stealth-commander
+                serve</code
+              >
+            </div>
+          </div>
+        </details>
+      </section>
 
-<section id="view-live" class="view">
-  <h1 class="section-title">Your hidden desktops.</h1>
-  <div class="panel" id="liveStatusBar" style="margin-bottom:14px;padding:14px 18px">
-    <div class="row" style="justify-content:space-between;width:100%">
-      <div class="row">
-        <span class="pill" id="liveConnPill">CHECKING PC</span>
-        <span id="liveStatusText" style="font-size:13px;color:#cbbbd9">Connecting to paired Windows PC...</span>
-      </div>
-      <div class="row">
-        <button class="sec" onclick="poll()">Refresh Now</button>
-        <button class="sec" onclick="act('reclaim_residue')" title="Prune dead sessions, stopped observers, and temp files">Reclaim Residue</button>
-      </div>
-    </div>
-  </div>
-  <div class="grid" style="margin-bottom:10px">
-    <div class="panel">
-      <h3>Quick Launch Hidden Desktop</h3>
-      <div class="row">
-        <button onclick="act('launch_chrome')">+ Chrome</button>
-        <button class="sec" onclick="act('launch_notepad')">+ Notepad</button>
-        <input id="appPath" placeholder="Executable or PyCharm project path">
-        <button class="sec" onclick="act('launch_app')">Launch App</button>
-        <button class="sec" onclick="act('launch_pycharm')">PyCharm</button>
-      </div>
-    </div>
-    <div class="panel">
-      <h3>Run a command</h3>
-      <div class="row">
-        <input id="cmdIn" placeholder="e.g. Get-Process | Select-Object -First 5">
-        <button onclick="act('run_cmd')">Run</button>
-      </div>
-    </div>
-  </div>
-  <pre id="out" style="display:none;margin-bottom:10px;max-height:150px"></pre>
-  <div class="panel" id="liveEmptyState" style="display:none;margin-bottom:12px">
-    <p id="liveEmptyMsg" style="margin:0;color:#b6a6c4">No active hidden desktops detected yet. Launch one above or start a task from Antigravity, Codex/GPT, Claude, or Droid — it will appear here automatically.</p>
-  </div>
-  <div class="grid" id="grid"></div>
-  <div id="zoomModal" style="display:none;position:fixed;inset:0;background:#07040be8;z-index:120;padding:24px;align-items:center;justify-content:center;flex-direction:column;gap:12px" onclick="if(event.target===this)this.style.display='none'">
-    <div class="row" style="width:100%;max-width:1360px;justify-content:space-between">
-      <strong id="zoomTitle" style="color:#f5ebff">Hidden Desktop</strong>
-      <button class="sec" onclick="document.getElementById('zoomModal').style.display='none'">Close (Esc)</button>
-    </div>
-    <img id="zoomImg" alt="Expanded hidden desktop view" style="max-width:100%;max-height:82vh;border:1px solid #483054;border-radius:8px;background:#050308;object-fit:contain">
-  </div>
-</section>
+      <section
+        id="view-live"
+        class="view">
+        <h1 class="section-title">Your hidden desktops.</h1>
+        <div
+          class="panel"
+          id="liveStatusBar"
+          style="margin-bottom: 14px; padding: 14px 18px">
+          <div
+            class="row"
+            style="justify-content: space-between; width: 100%">
+            <div class="row">
+              <span
+                class="pill"
+                id="liveConnPill"
+                >CHECKING PC</span
+              >
+              <span
+                id="liveStatusText"
+                style="font-size: 13px; color: #cbbbd9"
+                >Connecting to paired Windows PC...</span
+              >
+            </div>
+            <div class="row">
+              <button
+                class="sec"
+                onclick="poll()">
+                Refresh Now
+              </button>
+              <button
+                class="sec"
+                onclick="act('reclaim_residue')"
+                title="Prune dead sessions, stopped observers, and temp files">
+                Reclaim Residue
+              </button>
+            </div>
+          </div>
+        </div>
+        <div
+          class="grid"
+          style="margin-bottom: 10px">
+          <div class="panel">
+            <h3>Quick Launch Hidden Desktop</h3>
+            <div class="row">
+              <button onclick="act('launch_chrome')">+ Chrome</button>
+              <button
+                class="sec"
+                onclick="act('launch_notepad')">
+                + Notepad
+              </button>
+              <input
+                id="appPath"
+                placeholder="Executable or PyCharm project path" />
+              <button
+                class="sec"
+                onclick="act('launch_app')">
+                Launch App
+              </button>
+              <button
+                class="sec"
+                onclick="act('launch_pycharm')">
+                PyCharm
+              </button>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Run a command</h3>
+            <div class="row">
+              <input
+                id="cmdIn"
+                placeholder="e.g. Get-Process | Select-Object -First 5" />
+              <button onclick="act('run_cmd')">Run</button>
+            </div>
+          </div>
+        </div>
+        <pre
+          id="out"
+          style="display: none; margin-bottom: 10px; max-height: 150px"></pre>
+        <div
+          class="panel"
+          id="liveEmptyState"
+          style="display: none; margin-bottom: 12px">
+          <p
+            id="liveEmptyMsg"
+            style="margin: 0; color: #b6a6c4">
+            No active hidden desktops detected yet. Launch one above or start a
+            task from Antigravity, Codex/GPT, Claude, or Droid — it will appear
+            here automatically.
+          </p>
+        </div>
+        <div
+          class="grid"
+          id="grid"></div>
+        <div
+          id="zoomModal"
+          style="
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #07040be8;
+            z-index: 120;
+            padding: 24px;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 12px;
+          "
+          onclick="if (event.target === this) this.style.display = 'none';">
+          <div
+            class="row"
+            style="
+              width: 100%;
+              max-width: 1360px;
+              justify-content: space-between;
+            ">
+            <strong
+              id="zoomTitle"
+              style="color: #f5ebff"
+              >Hidden Desktop</strong
+            >
+            <button
+              class="sec"
+              onclick="
+                document.getElementById('zoomModal').style.display = 'none'
+              ">
+              Close (Esc)
+            </button>
+          </div>
+          <img
+            id="zoomImg"
+            alt="Expanded hidden desktop view"
+            style="
+              max-width: 100%;
+              max-height: 82vh;
+              border: 1px solid #483054;
+              border-radius: 8px;
+              background: #050308;
+              object-fit: contain;
+            " />
+        </div>
+      </section>
 
-<section id="view-usage" class="view">
-  <h1 class="section-title">Usage and activity.</h1>
-  <div class="kpis">
-    <div class="kpi"><div class="lbl">Total MCP / Hub Calls</div><div class="val" id="u-calls">Not checked</div></div>
-    <div class="kpi"><div class="lbl">Exposed MCP Tools</div><div class="val" id="u-tools">Not checked</div></div>
-  </div>
-  <div class="panel" style="margin-bottom:10px">
-    <h3><span>Recent Activity & Tool Call Audit Log</span><button class="sec" onclick="act('clear_usage')">Clear Log</button></h3>
-    <table>
-      <thead><tr><th>Time</th><th>Tool / Action</th><th>Status</th><th>Latency</th><th>Details</th></tr></thead>
-      <tbody id="usageTable"></tbody>
-    </table>
-  </div>
-</section>
+      <section
+        id="view-usage"
+        class="view">
+        <h1 class="section-title">Usage and activity.</h1>
+        <div class="kpis">
+          <div class="kpi">
+            <div class="lbl">Total MCP / Hub Calls</div>
+            <div
+              class="val"
+              id="u-calls">
+              Not checked
+            </div>
+          </div>
+          <div class="kpi">
+            <div class="lbl">Exposed MCP Tools</div>
+            <div
+              class="val"
+              id="u-tools">
+              Not checked
+            </div>
+          </div>
+        </div>
+        <div
+          class="panel"
+          style="margin-bottom: 10px">
+          <h3>
+            <span>Recent Activity & Tool Call Audit Log</span
+            ><button
+              class="sec"
+              onclick="act('clear_usage')">
+              Clear Log
+            </button>
+          </h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Tool / Action</th>
+                <th>Status</th>
+                <th>Latency</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="usageTable"></tbody>
+          </table>
+        </div>
+      </section>
 
-<section id="view-settings" class="view">
-  <h1 class="section-title">Workspace settings.</h1>
-  <div class="grid">
-    <div class="panel">
-      <h3>Stream & Hub Settings</h3>
-      <div class="row"><label style="width:180px;font-size:12px">Target Frame Rate</label><select id="setFps"><option value="60">60 FPS target (Direct3D 11)</option><option value="30">30 FPS (Balanced)</option></select></div>
-      <div class="row"><label style="width:180px;font-size:12px">Auto-Start Dashboard</label><select id="setAutoDash"><option value="true">Enabled (On any MCP call)</option><option value="false">Manual only</option></select></div>
-      <div class="row" style="margin-top:6px"><button onclick="saveSettings()">Save Settings</button><button class="sec" onclick="act('restart_dashboard')">Restart Dashboard</button><button class="sec" onclick="act('reconnect_tunnel')">Reconnect Cloudflare Tunnel</button></div>
-    </div>
-    <div class="panel">
-      <h3>System Diagnostics & Endpoints</h3>
-      <div class="row"><button class="sec" onclick="act('doctor')">Run Environment Doctor</button><button class="sec" onclick="act('sync_clients')">Update client configs</button></div>
-      <pre id="diagOut">Click "Run Environment Doctor" to inspect Python, Chrome, PyCharm, and Direct3D 11 readiness.</pre>
-    </div>
-  </div>
-</section>
+      <section
+        id="view-settings"
+        class="view">
+        <h1 class="section-title">Workspace settings.</h1>
+        <div class="grid">
+          <div class="panel">
+            <h3>Stream & Hub Settings</h3>
+            <div class="row">
+              <label style="width: 180px; font-size: 12px"
+                >Target Frame Rate</label
+              ><select id="setFps">
+                <option value="60">60 FPS target (Direct3D 11)</option>
+                <option value="30">30 FPS (Balanced)</option>
+              </select>
+            </div>
+            <div class="row">
+              <label style="width: 180px; font-size: 12px"
+                >Auto-Start Dashboard</label
+              ><select id="setAutoDash">
+                <option value="true">Enabled (On any MCP call)</option>
+                <option value="false">Manual only</option>
+              </select>
+            </div>
+            <div
+              class="row"
+              style="margin-top: 6px">
+              <button onclick="saveSettings()">Save Settings</button
+              ><button
+                class="sec"
+                onclick="act('restart_dashboard')">
+                Restart Dashboard</button
+              ><button
+                class="sec"
+                onclick="act('reconnect_tunnel')">
+                Reconnect Cloudflare Tunnel
+              </button>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>System Diagnostics & Endpoints</h3>
+            <div class="row">
+              <button
+                class="sec"
+                onclick="act('doctor')">
+                Run Environment Doctor</button
+              ><button
+                class="sec"
+                onclick="act('sync_clients')">
+                Update client configs
+              </button>
+            </div>
+            <pre id="diagOut">
+Click "Run Environment Doctor" to inspect Python, Chrome, PyCharm, and Direct3D 11 readiness.</pre
+            >
+          </div>
+        </div>
+      </section>
 
-<section id="view-account" class="view">
-  <h1 class="section-title">Your account.</h1>
-  <div id="acctSignedOutPanel" class="grid">
-    <div class="panel">
-      <h3><span>Sign in or create an account</span></h3>
-      <p>Manage your Windows PCs and connect your assistant from one account.</p>
-      <div class="row" style="margin-top:4px">
-        <button id="modeSignInBtn" onclick="setAuthMode('login')">Sign In</button>
-        <button class="sec" id="modeRegBtn" onclick="setAuthMode('register')">Create Account</button>
-      </div>
-      <div id="authEmailFields" style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
-        <input id="acctEmailIn" type="email" placeholder="user@example.com">
-        <input id="acctPassIn" type="password" placeholder="Password (min 12 characters)">
-        <input id="acctNameIn" type="text" placeholder="Display Name (optional)" style="display:none">
-      </div>
-      <div id="authKeyFields" style="display:none;flex-direction:column;gap:8px;margin-top:4px">
-        <input id="acctKeyIn" type="password" placeholder="Paste your sc_live_... Personal Account API Key">
-      </div>
-      <div class="row" style="margin-top:6px">
-        <button onclick="submitAuth('inline')" id="acctSubmitBtn">Sign In to Account</button>
-        <span id="acctAuthMsg" style="font-size:12px;color:#f2a0cd"></span>
-      </div>
-      <details class="advanced-settings">
-      <summary>Advanced: key or command-line sign in</summary>
-      <button class="sec" id="modeKeyBtn" onclick="setAuthMode('key')">Use API key login</button>
-      <h3><span>Command-line login</span><button class="sec" onclick="copyText('node ./bin/stealth-commander.js login','Copied CLI login command!')">Copy login command</button></h3>
-      <p>Open PowerShell in the extracted Windows client folder containing package.json:</p>
-      <code class="blk">node ./bin/stealth-commander.js login</code>
-      <h3><span>Check the signed-in account</span></h3>
-      <code class="blk">node ./bin/stealth-commander.js whoami</code>
-      </details>
-    </div>
-  </div>
+      <section
+        id="view-account"
+        class="view">
+        <h1 class="section-title">Your account.</h1>
+        <div
+          id="acctSignedOutPanel"
+          class="grid">
+          <div class="panel">
+            <h3><span>Sign in or create an account</span></h3>
+            <p>
+              Manage your Windows PCs and connect your assistant from one
+              account.
+            </p>
+            <div
+              class="row"
+              style="margin-top: 4px">
+              <button
+                id="modeSignInBtn"
+                onclick="setAuthMode('login')">
+                Sign In
+              </button>
+              <button
+                class="sec"
+                id="modeRegBtn"
+                onclick="setAuthMode('register')">
+                Create Account
+              </button>
+            </div>
+            <div
+              id="authEmailFields"
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                margin-top: 4px;
+              ">
+              <input
+                id="acctEmailIn"
+                type="email"
+                placeholder="user@example.com" />
+              <input
+                id="acctPassIn"
+                type="password"
+                placeholder="Password (min 12 characters)" />
+              <input
+                id="acctNameIn"
+                type="text"
+                placeholder="Display Name (optional)"
+                style="display: none" />
+            </div>
+            <div
+              id="authKeyFields"
+              style="
+                display: none;
+                flex-direction: column;
+                gap: 8px;
+                margin-top: 4px;
+              ">
+              <input
+                id="acctKeyIn"
+                type="password"
+                placeholder="Paste your sc_live_... Personal Account API Key" />
+            </div>
+            <div
+              class="row"
+              style="margin-top: 6px">
+              <button
+                onclick="submitAuth('inline')"
+                id="acctSubmitBtn">
+                Sign In to Account
+              </button>
+              <span
+                id="acctAuthMsg"
+                style="font-size: 12px; color: #f2a0cd"></span>
+            </div>
+            <details class="advanced-settings">
+              <summary>Advanced: key or command-line sign in</summary>
+              <button
+                class="sec"
+                id="modeKeyBtn"
+                onclick="setAuthMode('key')">
+                Use API key login
+              </button>
+              <h3>
+                <span>Command-line login</span
+                ><button
+                  class="sec"
+                  onclick="
+                    copyText(
+                      'node ./bin/stealth-commander.js login',
+                      'Copied CLI login command!',
+                    )
+                  ">
+                  Copy login command
+                </button>
+              </h3>
+              <p>
+                Open PowerShell in the extracted Windows client folder
+                containing package.json:
+              </p>
+              <code class="blk">node ./bin/stealth-commander.js login</code>
+              <h3><span>Check the signed-in account</span></h3>
+              <code class="blk">node ./bin/stealth-commander.js whoami</code>
+            </details>
+          </div>
+        </div>
 
-  <div id="acctSignedInPanel" style="display:none">
-    <div class="panel" hidden style="display:none" aria-hidden="true">
-      <h3><span>Stripe test mode</span></h3>
-      <p>Private billing test. No real money moves. Public pricing has not been set.</p>
-      <p id="billingStatus" aria-live="polite">—</p>
-      <div class="row"><button onclick="openBilling('checkout')">Open test Checkout</button><button class="sec" onclick="openBilling('portal')">Open test billing Portal</button><button class="sec" onclick="loadBilling()">Refresh billing</button></div>
-    </div>
-    <div class="panel" style="margin-bottom:20px">
-      <h3><span>Your account</span><button class="danger" onclick="logoutAccount()">Sign Out</button></h3>
-      <p id="acctEmailVal">—</p>
-      <p><span id="acctDevCount">0</span> paired PCs</p>
-      <span id="acctNameVal" hidden></span>
-    </div>
-    <div class="grid">
-      <div class="panel">
-        <h3><span>Your Windows PCs</span><button class="sec" onclick="loadAccountMe(true)">Refresh PCs</button></h3>
-        <table>
-          <thead><tr><th>PC / Hostname</th><th>User</th><th>Status</th><th>Action</th></tr></thead>
-          <tbody id="acctDevsTable"></tbody>
-        </table>
-      </div>
-      <div class="panel">
-        <h3><span>Pair a PC</span></h3>
-        <ol>
-          <li>Install the Windows client on the PC you want to use.</li>
-          <li>Follow the setup guide to pair it with your account.</li>
-          <li>Refresh your PCs here, then select the one to use.</li>
-        </ol>
-        <p>Pairing currently needs your account key once. Your assistant then connects through OAuth.</p>
-        <div class="row"><a class="btn" href="https://github.com/maplesyzzurp/Stealth-Commander-MCP/releases/download/v1.1.3-private.6/stealth-commander-1.1.3-private.6.zip">Download Windows client</a><a class="btn sec" href="/about#setup-title">Setup guide</a></div>
-      </div>
-    </div>
-    <details id="accountSecurity" class="advanced-settings">
-      <summary>Advanced: account key and security</summary>
-      <div class="panel">
-        <p>Use this key for initial Windows client pairing or manual access. Keep it private.</p>
-        <div class="row"><button class="sec" id="acctKeyReveal" type="button" aria-controls="acctKeyCode" aria-pressed="false" onclick="toggleAccountKey()" disabled>Show key</button><button class="sec" id="acctKeyCopy" type="button" onclick="copyAccountKey()" disabled>Copy API Key</button><button class="sec" onclick="rotateApiKey()">Rotate Key</button></div>
-        <code class="blk" id="acctKeyCode">—</code>
-      </div>
-    </details>
-    <details id="accountManualSetup" class="advanced-settings">
-      <summary>Advanced: manual Windows client setup</summary>
-      <div class="panel">
-        <h3><span>Pair this Windows PC</span><button class="sec" onclick="copyText(document.getElementById('acctSetupCmd').textContent,'Copied Account Setup Command!')">Copy Setup Command</button></h3>
-        <div class="row"><label for="setupInstallMode">Windows client installation</label><select id="setupInstallMode" onchange="renderSetupCommand()"><option value="source">Extracted source folder</option><option value="global">Globally installed package archive</option></select></div>
-        <p id="setupCommandHelp">Open PowerShell in the client folder containing package.json. Setup prompts for your account key without showing it.</p>
-        <code class="blk" id="acctSetupCmd">node ./bin/stealth-commander.js setup --enable-remote</code>
-        <details><summary>First-time installation</summary><p>Windows x64, Node.js 18+, and 64-bit Python 3.11+ are required. From the extracted client folder:</p><pre>node ./bin/stealth-commander.js install
-node ./bin/stealth-commander.js doctor</pre><p>Read the readiness results, then run the setup command above. <a href="/about#setup-title">Setup requirements</a></p></details>
-        <h3><span>Optional: install with npx</span><button class="sec" id="copyNpxInstall" onclick="copyText(document.getElementById('npxInstallCmd').textContent,'Copied npx install command.')">Copy npx command</button></h3>
-        <code class="blk" id="npxInstallCmd">npx --yes --allow-remote=root --package=https://github.com/maplesyzzurp/Stealth-Commander-MCP/releases/download/v1.1.3-private.6/stealth-commander-1.1.3-private.6.tgz stealth-commander install --pretty</code>
-        <p>This installs the Windows client without a global npm install. Pairing is separate. The ZIP download above works without npx.</p>
-      </div>
-    </details>
-  </div>
-</section>
+        <div
+          id="acctSignedInPanel"
+          style="display: none">
+          <div
+            class="panel"
+            hidden
+            style="display: none"
+            aria-hidden="true">
+            <h3><span>Stripe test mode</span></h3>
+            <p>
+              Private billing test. No real money moves. Public pricing has not
+              been set.
+            </p>
+            <p
+              id="billingStatus"
+              aria-live="polite">
+              —
+            </p>
+            <div class="row">
+              <button onclick="openBilling('checkout')">
+                Open test Checkout</button
+              ><button
+                class="sec"
+                onclick="openBilling('portal')">
+                Open test billing Portal</button
+              ><button
+                class="sec"
+                onclick="loadBilling()">
+                Refresh billing
+              </button>
+            </div>
+          </div>
+          <div
+            class="panel"
+            style="margin-bottom: 20px">
+            <h3>
+              <span>Your account</span
+              ><button
+                class="danger"
+                onclick="logoutAccount()">
+                Sign Out
+              </button>
+            </h3>
+            <p id="acctEmailVal">—</p>
+            <p><span id="acctDevCount">0</span> paired PCs</p>
+            <span
+              id="acctNameVal"
+              hidden></span>
+          </div>
+          <div class="grid">
+            <div class="panel">
+              <h3>
+                <span>Your Windows PCs</span
+                ><button
+                  class="sec"
+                  onclick="loadAccountMe(true)">
+                  Refresh PCs
+                </button>
+              </h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>PC / Hostname</th>
+                    <th>User</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="acctDevsTable"></tbody>
+              </table>
+            </div>
+            <div class="panel">
+              <h3><span>Pair a PC</span></h3>
+              <ol>
+                <li>Install the Windows client on the PC you want to use.</li>
+                <li>Follow the setup guide to pair it with your account.</li>
+                <li>Refresh your PCs here, then select the one to use.</li>
+              </ol>
+              <p>
+                Pairing currently needs your account key once. Your assistant
+                then connects through OAuth.
+              </p>
+              <div class="row">
+                <a
+                  class="btn"
+                  href="https://github.com/maplesyzzurp/Stealth-Commander-MCP/releases/download/v1.1.3-private.6/stealth-commander-1.1.3-private.6.zip"
+                  >Download Windows client</a
+                ><a
+                  class="btn sec"
+                  href="/about#setup-title"
+                  >Setup guide</a
+                >
+              </div>
+            </div>
+          </div>
+          <details
+            id="accountSecurity"
+            class="advanced-settings">
+            <summary>Advanced: account key and security</summary>
+            <div class="panel">
+              <p>
+                Use this key for initial Windows client pairing or manual
+                access. Keep it private.
+              </p>
+              <div class="row">
+                <button
+                  class="sec"
+                  id="acctKeyReveal"
+                  type="button"
+                  aria-controls="acctKeyCode"
+                  aria-pressed="false"
+                  onclick="toggleAccountKey()"
+                  disabled>
+                  Show key</button
+                ><button
+                  class="sec"
+                  id="acctKeyCopy"
+                  type="button"
+                  onclick="copyAccountKey()"
+                  disabled>
+                  Copy API Key</button
+                ><button
+                  class="sec"
+                  onclick="rotateApiKey()">
+                  Rotate Key
+                </button>
+              </div>
+              <code
+                class="blk"
+                id="acctKeyCode"
+                >—</code
+              >
+            </div>
+          </details>
+          <details
+            id="accountManualSetup"
+            class="advanced-settings">
+            <summary>Advanced: manual Windows client setup</summary>
+            <div class="panel">
+              <h3>
+                <span>Pair this Windows PC</span
+                ><button
+                  class="sec"
+                  onclick="
+                    copyText(
+                      document.getElementById('acctSetupCmd').textContent,
+                      'Copied Account Setup Command!',
+                    )
+                  ">
+                  Copy Setup Command
+                </button>
+              </h3>
+              <div class="row">
+                <label for="setupInstallMode">Windows client installation</label
+                ><select
+                  id="setupInstallMode"
+                  onchange="renderSetupCommand()">
+                  <option value="source">Extracted source folder</option>
+                  <option value="global">
+                    Globally installed package archive
+                  </option>
+                </select>
+              </div>
+              <p id="setupCommandHelp">
+                Open PowerShell in the client folder containing package.json.
+                Setup prompts for your account key without showing it.
+              </p>
+              <code
+                class="blk"
+                id="acctSetupCmd"
+                >node ./bin/stealth-commander.js setup --enable-remote</code
+              >
+              <details>
+                <summary>First-time installation</summary>
+                <p>
+                  Windows x64, Node.js 18+, and 64-bit Python 3.11+ are
+                  required. From the extracted client folder:
+                </p>
+                <pre>
+node ./bin/stealth-commander.js install
+node ./bin/stealth-commander.js doctor</pre
+                >
+                <p>
+                  Read the readiness results, then run the setup command above.
+                  <a href="/about#setup-title">Setup requirements</a>
+                </p>
+              </details>
+              <h3>
+                <span>Optional: install with npx</span
+                ><button
+                  class="sec"
+                  id="copyNpxInstall"
+                  onclick="
+                    copyText(
+                      document.getElementById('npxInstallCmd').textContent,
+                      'Copied npx install command.',
+                    )
+                  ">
+                  Copy npx command
+                </button>
+              </h3>
+              <code
+                class="blk"
+                id="npxInstallCmd"
+                >npx --yes --allow-remote=root
+                --package=https://github.com/maplesyzzurp/Stealth-Commander-MCP/releases/download/v1.1.3-private.6/stealth-commander-1.1.3-private.6.tgz
+                stealth-commander install --pretty</code
+              >
+              <p>
+                This installs the Windows client without a global npm install.
+                Pairing is separate. The ZIP download above works without npx.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
 
-</main>
+    <div
+      id="authModal"
+      style="
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(4, 6, 10, 0.78);
+        z-index: 90;
+        align-items: center;
+        justify-content: center;
+        padding: 14px;
+      ">
+      <div
+        class="panel"
+        style="
+          width: 100%;
+          max-width: 440px;
+          border-color: #a855f7;
+          box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+        ">
+        <h3>
+          <span>Stealth Commander Account</span
+          ><button
+            class="sec"
+            onclick="closeAuthModal()">
+            Close
+          </button>
+        </h3>
+        <div class="row">
+          <button
+            id="mModeSignInBtn"
+            onclick="setAuthMode('login')">
+            Sign In
+          </button>
+          <button
+            class="sec"
+            id="mModeRegBtn"
+            onclick="setAuthMode('register')">
+            Create Account
+          </button>
+          <button
+            class="sec"
+            id="mModeKeyBtn"
+            onclick="setAuthMode('key')">
+            API Key
+          </button>
+        </div>
+        <div
+          id="mAuthEmailFields"
+          style="
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 4px;
+          ">
+          <input
+            id="mAcctEmailIn"
+            type="email"
+            placeholder="user@example.com" />
+          <input
+            id="mAcctPassIn"
+            type="password"
+            placeholder="Password (min 12 characters)" />
+          <input
+            id="mAcctNameIn"
+            type="text"
+            placeholder="Display Name (optional)"
+            style="display: none" />
+        </div>
+        <div
+          id="mAuthKeyFields"
+          style="
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 4px;
+          ">
+          <input
+            id="mAcctKeyIn"
+            type="password"
+            placeholder="Paste your sc_live_... Personal Account API Key" />
+        </div>
+        <div
+          class="row"
+          style="margin-top: 6px; justify-content: space-between">
+          <button
+            onclick="submitAuth('modal')"
+            id="mAcctSubmitBtn">
+            Sign In
+          </button>
+          <span
+            id="mAcctAuthMsg"
+            style="font-size: 12px; color: #f2a0cd"></span>
+        </div>
+      </div>
+    </div>
 
-<div id="authModal" style="display:none;position:fixed;inset:0;background:rgba(4,6,10,0.78);z-index:90;align-items:center;justify-content:center;padding:14px">
-  <div class="panel" style="width:100%;max-width:440px;border-color:#a855f7;box-shadow:0 16px 48px rgba(0,0,0,0.6)">
-    <h3><span>Stealth Commander Account</span><button class="sec" onclick="closeAuthModal()">Close</button></h3>
-    <div class="row">
-      <button id="mModeSignInBtn" onclick="setAuthMode('login')">Sign In</button>
-      <button class="sec" id="mModeRegBtn" onclick="setAuthMode('register')">Create Account</button>
-      <button class="sec" id="mModeKeyBtn" onclick="setAuthMode('key')">API Key</button>
+    <div
+      id="setupBanner"
+      class="panel"
+      style="
+        display: none;
+        margin-bottom: 10px;
+        border-color: #a855f7;
+        background: #160c20;
+      ">
+      <h3>
+        <span id="setupBannerTitle"
+          >Sign in to your Stealth Commander account</span
+        >
+        <div class="row">
+          <button
+            id="setupBannerAccountBtn"
+            onclick="openAuthModal()">
+            Sign In / Create Account</button
+          ><button
+            class="sec"
+            onclick="
+              copyText(
+                document.getElementById('bannerSetupCmd').textContent,
+                'Copied setup command!',
+              )
+            ">
+            Copy Setup Command
+          </button>
+        </div>
+      </h3>
+      <p
+        id="setupBannerDescription"
+        style="margin: 0; font-size: 12px; color: #b7a4c9">
+        Sign in to manage your paired Windows PCs. To pair a new PC, run the
+        command below in PowerShell on that Windows PC.
+      </p>
+      <code
+        class="blk"
+        id="bannerSetupCmd"
+        >node ./bin/stealth-commander.js setup --enable-remote</code
+      >
+      <p><a href="/about">Windows setup requirements</a></p>
     </div>
-    <div id="mAuthEmailFields" style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
-      <input id="mAcctEmailIn" type="email" placeholder="user@example.com">
-      <input id="mAcctPassIn" type="password" placeholder="Password (min 12 characters)">
-      <input id="mAcctNameIn" type="text" placeholder="Display Name (optional)" style="display:none">
-    </div>
-    <div id="mAuthKeyFields" style="display:none;flex-direction:column;gap:8px;margin-top:4px">
-      <input id="mAcctKeyIn" type="password" placeholder="Paste your sc_live_... Personal Account API Key">
-    </div>
-    <div class="row" style="margin-top:6px;justify-content:space-between">
-      <button onclick="submitAuth('modal')" id="mAcctSubmitBtn">Sign In</button>
-      <span id="mAcctAuthMsg" style="font-size:12px;color:#f2a0cd"></span>
-    </div>
-  </div>
-</div>
+    <footer class="dashboard-footer">
+      <span>Stealth Commander</span
+      ><span>Windows desktop control over MCP</span>
+    </footer>
+    <div
+      id="toast"
+      role="status"></div>
+    <script id="site-connection">
+      (() => {
+        const indicator = document.getElementById("hdot");
+        let inFlight = null,
+          refreshQueued = false;
+        function setConnection(connected) {
+          indicator.className = connected ? "dot connected" : "dot";
+          indicator.setAttribute(
+            "data-state",
+            connected ? "connected" : "disconnected",
+          );
+          const label =
+            connected ?
+              "Site connected: signed in"
+            : "Site disconnected or signed out";
+          indicator.setAttribute("aria-label", label);
+          indicator.setAttribute("title", label);
+        }
+        function disconnect() {
+          refreshQueued = false;
+          setConnection(false);
+          if (inFlight) inFlight.abort();
+        }
+        function requestCheck() {
+          if (navigator.onLine === false) {
+            disconnect();
+            return;
+          }
+          if (document.visibilityState !== "visible") return;
+          if (inFlight) {
+            refreshQueued = true;
+            return;
+          }
+          void checkConnection();
+        }
+        async function checkConnection() {
+          const controller = new AbortController();
+          inFlight = controller;
+          const timeout = setTimeout(() => {
+            setConnection(false);
+            controller.abort();
+          }, 15000);
+          try {
+            const response = await fetch("/api/account/session", {
+              method: "GET",
+              credentials: "same-origin",
+              cache: "no-store",
+              redirect: "error",
+              signal: controller.signal,
+            });
+            if (!controller.signal.aborted && navigator.onLine !== false)
+              setConnection(response.status === 200);
+          } catch (_) {
+            setConnection(false);
+          } finally {
+            clearTimeout(timeout);
+            inFlight = null;
+            if (refreshQueued) {
+              refreshQueued = false;
+              requestCheck();
+            }
+          }
+        }
+        window.addEventListener("offline", disconnect);
+        window.addEventListener("online", requestCheck);
+        window.addEventListener("focus", requestCheck);
+        document.addEventListener("visibilitychange", requestCheck);
+        window.addEventListener("stealth-site-session-ended", disconnect);
+        window.addEventListener("stealth-site-session-changed", () => {
+          disconnect();
+          requestCheck();
+        });
+        setInterval(requestCheck, 30000);
+        setConnection(false);
+        requestCheck();
+      })();
+    </script>
+    <script>
+      let selectedDeviceId = "",
+        authMode = "login",
+        currentAccount = null,
+        controlCsrf = "",
+        billingCsrf = "",
+        accountEpoch = 0,
+        polling = false,
+        dashboardTelemetry = null,
+        accountKeyVisible = false;
+      const pendingRequests = new Set();
+      const AUTH_ORIGIN = "https://stealthcommander.pages.dev";
+      const rawPath = location.pathname.replace(/\/+$/, "");
+      const out = document.getElementById("out"),
+        grid = document.getElementById("grid"),
+        cards = new Map();
+      function toast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.style.display = "block";
+        setTimeout(() => (t.style.display = "none"), 2200);
+      }
+      async function copyText(txt, msg) {
+        try {
+          await navigator.clipboard.writeText(txt);
+          toast(msg || "Copied!");
+          return true;
+        } catch (_) {
+          toast("Could not copy. Select the text and copy it manually.");
+          return false;
+        }
+      }
+      function renderSetupCommand() {
+        const globalInstall =
+          document.getElementById("setupInstallMode").value === "global";
+        const command =
+          (globalInstall ? "stealth-commander" : (
+            "node ./bin/stealth-commander.js"
+          )) + " setup --enable-remote";
+        document.getElementById("acctSetupCmd").textContent = command;
+        document.getElementById("bannerSetupCmd").textContent = command;
+        document.getElementById("setupCommandHelp").textContent =
+          globalInstall ?
+            "Requires an approved package archive installed with npm --global. Setup prompts for your account key without showing it."
+          : "Open PowerShell in the client folder containing package.json. Setup prompts for your account key without showing it.";
+      }
+      // Account key display. Keep the raw value out of attributes and copy from account memory.
+      function renderAccountKey(value = currentAccount?.api_key) {
+        const key = typeof value === "string" ? value : "";
+        accountKeyVisible = Boolean(key) && accountKeyVisible;
+        document.getElementById("acctKeyCode").textContent =
+          key ?
+            accountKeyVisible ? key
+            : "****************"
+          : "—";
+        const reveal = document.getElementById("acctKeyReveal");
+        reveal.textContent = accountKeyVisible ? "Hide key" : "Show key";
+        reveal.setAttribute("aria-pressed", String(accountKeyVisible));
+        reveal.disabled = !key;
+        document.getElementById("acctKeyCopy").disabled = !key;
+      }
+      function hideAccountKey() {
+        accountKeyVisible = false;
+        renderAccountKey();
+      }
+      function toggleAccountKey() {
+        accountKeyVisible = !accountKeyVisible;
+        renderAccountKey();
+      }
+      async function copyAccountKey() {
+        const key = currentAccount?.api_key;
+        if (typeof key !== "string" || !key) return;
+        try {
+          await navigator.clipboard.writeText(key);
+          toast("Account API key copied.");
+        } catch (_) {
+          toast("Could not copy the key. Try again.");
+        }
+      }
+      // End account key display.
+      function dashboardSnapshot() {
+        return {
+          signedIn: Boolean(currentAccount),
+          pairedCount:
+            Array.isArray(currentAccount?.devices) ?
+              currentAccount.devices.length
+            : 0,
+          selectedDevice: Boolean(selectedDeviceId),
+          checked: Boolean(dashboardTelemetry),
+          ...(dashboardTelemetry || {}),
+        };
+      }
+      function publishDashboardState() {
+        window.dispatchEvent(
+          new CustomEvent("stealth-dashboard-state", {
+            detail: dashboardSnapshot(),
+          }),
+        );
+      }
+      function showTab(name, btn) {
+        document.body.dataset.view = name;
+        if (name !== "account") hideAccountKey();
+        document
+          .querySelectorAll(".view")
+          .forEach((v) => v.classList.remove("active"));
+        document
+          .querySelectorAll(".tab")
+          .forEach((b) => b.classList.remove("active"));
+        document.getElementById("view-" + name).classList.add("active");
+        if (btn) btn.classList.add("active");
+        window.dispatchEvent(
+          new CustomEvent("stealth-dashboard-tab", { detail: name }),
+        );
+      }
 
-<div id="setupBanner" class="panel" style="display:none;margin-bottom:10px;border-color:#a855f7;background:#160c20">
-  <h3><span id="setupBannerTitle">Sign in to your Stealth Commander account</span><div class="row"><button id="setupBannerAccountBtn" onclick="openAuthModal()">Sign In / Create Account</button><button class="sec" onclick="copyText(document.getElementById('bannerSetupCmd').textContent,'Copied setup command!')">Copy Setup Command</button></div></h3>
-  <p id="setupBannerDescription" style="margin:0;font-size:12px;color:#b7a4c9">Sign in to manage your paired Windows PCs. To pair a new PC, run the command below in PowerShell on that Windows PC.</p>
-  <code class="blk" id="bannerSetupCmd">node ./bin/stealth-commander.js setup --enable-remote</code>
-  <p><a href="/about">Windows setup requirements</a></p>
-</div>
-<footer class="dashboard-footer"><nav><a href="/">Home</a><a href="/about">About</a><a href="/support">Support</a><a href="https://github.com/maplesyzzurp/Stealth-Commander-MCP" target="_blank" rel="noopener noreferrer">GitHub</a></nav></footer>
-<div id="toast" role="status"></div>
-<script id="site-connection">
-(() => {
-  const indicator=document.getElementById('hdot');
-  let inFlight=null,refreshQueued=false;
-  function setConnection(connected){
-    indicator.className=connected?'dot connected':'dot';
-    indicator.setAttribute('data-state',connected?'connected':'disconnected');
-    const label=connected?'Site connected: signed in':'Site disconnected or signed out';
-    indicator.setAttribute('aria-label',label);
-    indicator.setAttribute('title',label);
-  }
-  function disconnect(){
-    refreshQueued=false;
-    setConnection(false);
-    if(inFlight)inFlight.abort();
-  }
-  function requestCheck(){
-    if(navigator.onLine===false){disconnect();return;}
-    if(document.visibilityState!=='visible')return;
-    if(inFlight){refreshQueued=true;return;}
-    void checkConnection();
-  }
-  async function checkConnection(){
-    const controller=new AbortController();
-    inFlight=controller;
-    const timeout=setTimeout(()=>{setConnection(false);controller.abort();},15000);
-    try{
-      const response=await fetch('/api/account/session',{
-        method:'GET',credentials:'same-origin',cache:'no-store',redirect:'error',signal:controller.signal
+      function openProfileTab(name) {
+        const menu = document.getElementById("profileMenu");
+        if (menu) menu.removeAttribute("open");
+        const btn = document.querySelector(`.tab[data-tab="${name}"]`);
+        if (btn) showTab(name, btn);
+      }
+      document.addEventListener("click", (e) => {
+        const menu = document.getElementById("profileMenu");
+        if (menu && menu.hasAttribute("open") && !menu.contains(e.target))
+          menu.removeAttribute("open");
       });
-      if(!controller.signal.aborted&&navigator.onLine!==false)setConnection(response.status===200);
-    }catch(_){setConnection(false);}
-    finally{
-      clearTimeout(timeout);
-      inFlight=null;
-      if(refreshQueued){refreshQueued=false;requestCheck();}
-    }
-  }
-  window.addEventListener('offline',disconnect);
-  window.addEventListener('online',requestCheck);
-  window.addEventListener('focus',requestCheck);
-  document.addEventListener('visibilitychange',requestCheck);
-  window.addEventListener('stealth-site-session-ended',disconnect);
-  window.addEventListener('stealth-site-session-changed',()=>{disconnect();requestCheck();});
-  setInterval(requestCheck,30000);
-  setConnection(false);
-  requestCheck();
-})();
-</script>
-<script>
-let selectedDeviceId='',authMode='login',currentAccount=null,controlCsrf='',billingCsrf='',accountEpoch=0,polling=false,dashboardTelemetry=null,accountKeyVisible=false;
-const pendingRequests=new Set();
-const AUTH_ORIGIN='https://stealthcommander.pages.dev';
-const rawPath=location.pathname.replace(/\/+$/,'');
-const out=document.getElementById('out'),grid=document.getElementById('grid'),cards=new Map();
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2200);}
-async function copyText(txt,msg){try{await navigator.clipboard.writeText(txt);toast(msg||'Copied!');return true;}catch(_){toast('Could not copy. Select the text and copy it manually.');return false;}}
-function renderSetupCommand(){
-  const globalInstall=document.getElementById('setupInstallMode').value==='global';
-  const command=(globalInstall?'stealth-commander':'node ./bin/stealth-commander.js')+' setup --enable-remote';
-  document.getElementById('acctSetupCmd').textContent=command;
-  document.getElementById('bannerSetupCmd').textContent=command;
-  document.getElementById('setupCommandHelp').textContent=globalInstall?'Requires an approved package archive installed with npm --global. Setup prompts for your account key without showing it.':'Open PowerShell in the client folder containing package.json. Setup prompts for your account key without showing it.';
-}
-// Account key display. Keep the raw value out of attributes and copy from account memory.
-function renderAccountKey(value=currentAccount?.api_key){
-  const key=typeof value==='string'?value:'';
-  accountKeyVisible=Boolean(key)&&accountKeyVisible;
-  document.getElementById('acctKeyCode').textContent=key?(accountKeyVisible?key:'****************'):'—';
-  const reveal=document.getElementById('acctKeyReveal');
-  reveal.textContent=accountKeyVisible?'Hide key':'Show key';
-  reveal.setAttribute('aria-pressed',String(accountKeyVisible));
-  reveal.disabled=!key;
-  document.getElementById('acctKeyCopy').disabled=!key;
-}
-function hideAccountKey(){accountKeyVisible=false;renderAccountKey();}
-function toggleAccountKey(){accountKeyVisible=!accountKeyVisible;renderAccountKey();}
-async function copyAccountKey(){
-  const key=currentAccount?.api_key;
-  if(typeof key!=='string'||!key)return;
-  try{await navigator.clipboard.writeText(key);toast('Account API key copied.');}
-  catch(_){toast('Could not copy the key. Try again.');}
-}
-// End account key display.
-function dashboardSnapshot(){
-  return {signedIn:Boolean(currentAccount),pairedCount:Array.isArray(currentAccount?.devices)?currentAccount.devices.length:0,selectedDevice:Boolean(selectedDeviceId),checked:Boolean(dashboardTelemetry),...(dashboardTelemetry||{})};
-}
-function publishDashboardState(){window.dispatchEvent(new CustomEvent('stealth-dashboard-state',{detail:dashboardSnapshot()}));}
-function showTab(name,btn){
-  document.body.dataset.view=name;
-  if(name!=='account')hideAccountKey();
-  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
-  document.getElementById('view-'+name).classList.add('active');
-  if(btn)btn.classList.add('active');
-  window.dispatchEvent(new CustomEvent('stealth-dashboard-tab',{detail:name}));
-}
+      if (location.hash === "#account" || location.hash === "#settings") {
+        const initialTab = location.hash.slice(1);
+        requestAnimationFrame(() => openProfileTab(initialTab));
+      }
+      function authBaseUrl() {
+        return "";
+      }
+      function getAuthToken() {
+        return "";
+      }
+      function setAuthToken() {
+        try {
+          localStorage.removeItem("sc_auth_token");
+        } catch (_) {}
+      }
+      function clearDeviceState() {
+        accountEpoch++;
+        for (const controller of pendingRequests) controller.abort();
+        pendingRequests.clear();
+        for (const c of cards.values()) {
+          if (c.objectUrl) URL.revokeObjectURL(c.objectUrl);
+          c.img.src = "";
+          c.node.remove();
+        }
+        cards.clear();
+        selectedDeviceId = "";
+        dashboardTelemetry = null;
+        publishDashboardState();
+        document.getElementById("k-tun").textContent = "Not checked";
+        document.getElementById("dcount").textContent = "-";
+        document.getElementById("tstatus").textContent = "NO PC SELECTED";
+        document.getElementById("tstatus").className = "pill";
+        document.getElementById("killTunBtn").style.display = "none";
+        for (const id of [
+          "out",
+          "diagOut",
+          "cliTable",
+          "devTable",
+          "usageTable",
+        ]) {
+          const el = document.getElementById(id);
+          if (el) el.textContent = "";
+        }
+        for (const id of [
+          "host",
+          "k-host",
+          "k-desk",
+          "k-cli",
+          "u-calls",
+          "u-tools",
+        ]) {
+          const el = document.getElementById(id);
+          if (el) el.textContent = id === "host" ? "Stealth Commander" : "—";
+        }
+        const dashboard = document.getElementById("openDash");
+        if (dashboard) dashboard.removeAttribute("href");
+        try {
+          for (const key of [
+            "sc_auth_token",
+            "sc_remote_api",
+            "sc_selected_device",
+          ])
+            localStorage.removeItem(key);
+        } catch (_) {}
+      }
+      function clearPrivateState() {
+        clearDeviceState();
+        controlCsrf = "";
+        billingCsrf = "";
+        accountKeyVisible = false;
+        renderAccountKey("");
+        for (const id of ["acctKeyCode", "billingStatus"]) {
+          const el = document.getElementById(id);
+          if (el) el.textContent = "—";
+        }
+      }
+      async function accountRequest(path, options = {}) {
+        if (!path.startsWith("/api/"))
+          throw new Error("Invalid account route.");
+        const controller = new AbortController();
+        pendingRequests.add(controller);
+        const timer = setTimeout(() => controller.abort(), 15000);
+        try {
+          return await fetch(path, {
+            ...options,
+            credentials: "same-origin",
+            cache: "no-store",
+            redirect: "error",
+            signal: controller.signal,
+          });
+        } finally {
+          clearTimeout(timer);
+          pendingRequests.delete(controller);
+        }
+      }
+      async function sessionCsrf() {
+        if (controlCsrf) return controlCsrf;
+        const epoch = accountEpoch;
+        const response = await accountRequest("/api/account/session");
+        const data = await response.json();
+        if (
+          !response.ok ||
+          epoch !== accountEpoch ||
+          typeof data.csrfToken !== "string"
+        )
+          throw new Error("Sign in again.");
+        controlCsrf = data.csrfToken;
+        return controlCsrf;
+      }
+      async function pcRequest(path, method = "GET", payload) {
+        const deviceId = selectedDeviceId,
+          epoch = accountEpoch;
+        if (
+          !currentAccount ||
+          !deviceId ||
+          !currentAccount.devices?.some((d) => d.device_id === deviceId)
+        )
+          throw new Error("Choose one of your paired PCs.");
+        const csrf = await sessionCsrf();
+        if (epoch !== accountEpoch) throw new Error("Account changed.");
+        const response = await accountRequest("/api/device/control", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Stealth-CSRF": csrf,
+          },
+          body: JSON.stringify({
+            device_id: deviceId,
+            path,
+            method,
+            ...(payload === undefined ? {} : { payload }),
+          }),
+        });
+        if (epoch !== accountEpoch || deviceId !== selectedDeviceId)
+          throw new Error("Account or PC changed.");
+        if (!response.ok) {
+          if (response.status === 401) {
+            clearPrivateState();
+            renderAccountState(null);
+          }
+          throw new Error("PC request rejected (" + response.status + ").");
+        }
+        return response;
+      }
+      function openAuthModal() {
+        if (currentAccount) {
+          showTab("account", document.getElementById("acctTabBtn"));
+          return;
+        }
+        document.getElementById("authModal").style.display = "flex";
+      }
+      function closeAuthModal() {
+        document.getElementById("authModal").style.display = "none";
+      }
+      function setAuthMode(m) {
+        authMode = m;
+        const isReg = m === "register",
+          isKey = m === "key";
+        for (const p of ["", "m"]) {
+          const sBtn = document.getElementById(
+            p ? p + "ModeSignInBtn" : "modeSignInBtn",
+          );
+          const rBtn = document.getElementById(
+            p ? p + "ModeRegBtn" : "modeRegBtn",
+          );
+          const kBtn = document.getElementById(
+            p ? p + "ModeKeyBtn" : "modeKeyBtn",
+          );
+          if (sBtn) sBtn.className = m === "login" ? "" : "sec";
+          if (rBtn) rBtn.className = isReg ? "" : "sec";
+          if (kBtn) kBtn.className = isKey ? "" : "sec";
+          const ef = document.getElementById(
+            p ? p + "AuthEmailFields" : "authEmailFields",
+          );
+          const kf = document.getElementById(
+            p ? p + "AuthKeyFields" : "authKeyFields",
+          );
+          const nf = document.getElementById(
+            p ? p + "AcctNameIn" : "acctNameIn",
+          );
+          const sb = document.getElementById(
+            p ? p + "AcctSubmitBtn" : "acctSubmitBtn",
+          );
+          if (ef) ef.style.display = isKey ? "none" : "flex";
+          if (kf) kf.style.display = isKey ? "flex" : "none";
+          if (nf) nf.style.display = isReg ? "block" : "none";
+          if (sb)
+            sb.textContent =
+              isReg ? "Create Account"
+              : isKey ? "Sign In with API Key"
+              : "Sign In to Account";
+        }
+      }
 
-function authBaseUrl(){return '';}
-function getAuthToken(){return '';}
-function setAuthToken(){try{localStorage.removeItem('sc_auth_token');}catch(_){}}
-function clearDeviceState(){
-  accountEpoch++;
-  for(const controller of pendingRequests)controller.abort();
-  pendingRequests.clear();
-  for(const c of cards.values()){if(c.objectUrl)URL.revokeObjectURL(c.objectUrl);c.img.src='';c.node.remove();}
-  cards.clear();
-  selectedDeviceId='';dashboardTelemetry=null;publishDashboardState();
-  document.getElementById('k-tun').textContent='Not checked';
-  document.getElementById('dcount').textContent='-';
-  document.getElementById('tstatus').textContent='NO PC SELECTED';
-  document.getElementById('tstatus').className='pill';
-  document.getElementById('killTunBtn').style.display='none';
-  for(const id of ['out','diagOut','cliTable','devTable','usageTable']){
-    const el=document.getElementById(id);if(el)el.textContent='';
-  }
-  for(const id of ['host','k-host','k-desk','k-cli','u-calls','u-tools']){
-    const el=document.getElementById(id);if(el)el.textContent=id==='host'?'Stealth Commander':'—';
-  }
-  const dashboard=document.getElementById('openDash');if(dashboard)dashboard.removeAttribute('href');
-  try{for(const key of ['sc_auth_token','sc_remote_api','sc_selected_device'])localStorage.removeItem(key);}catch(_){}
-}
-function clearPrivateState(){
-  clearDeviceState();controlCsrf='';billingCsrf='';
-  accountKeyVisible=false;renderAccountKey('');
-  for(const id of ['acctKeyCode','billingStatus']){const el=document.getElementById(id);if(el)el.textContent='—';}
-}
-async function accountRequest(path,options={}){
-  if(!path.startsWith('/api/'))throw new Error('Invalid account route.');
-  const controller=new AbortController();pendingRequests.add(controller);
-  const timer=setTimeout(()=>controller.abort(),15000);
-  try{return await fetch(path,{...options,credentials:'same-origin',cache:'no-store',redirect:'error',signal:controller.signal});}
-  finally{clearTimeout(timer);pendingRequests.delete(controller);}
-}
-async function sessionCsrf(){
-  if(controlCsrf)return controlCsrf;
-  const epoch=accountEpoch;
-  const response=await accountRequest('/api/account/session');
-  const data=await response.json();
-  if(!response.ok||epoch!==accountEpoch||typeof data.csrfToken!=='string')throw new Error('Sign in again.');
-  controlCsrf=data.csrfToken;return controlCsrf;
-}
-async function pcRequest(path,method='GET',payload){
-  const deviceId=selectedDeviceId,epoch=accountEpoch;
-  if(!currentAccount||!deviceId||!currentAccount.devices?.some(d=>d.device_id===deviceId))throw new Error('Choose one of your paired PCs.');
-  const csrf=await sessionCsrf();
-  if(epoch!==accountEpoch)throw new Error('Account changed.');
-  const response=await accountRequest('/api/device/control',{
-    method:'POST',headers:{'Content-Type':'application/json','X-Stealth-CSRF':csrf},
-    body:JSON.stringify({device_id:deviceId,path,method,...(payload===undefined?{}:{payload})})
-  });
-  if(epoch!==accountEpoch||deviceId!==selectedDeviceId)throw new Error('Account or PC changed.');
-  if(!response.ok){if(response.status===401){clearPrivateState();renderAccountState(null);}throw new Error('PC request rejected ('+response.status+').');}
-  return response;
-}
-function openAuthModal(){
-  if(currentAccount){showTab('account',document.getElementById('acctTabBtn'));return;}
-  document.getElementById('authModal').style.display='flex';
-}
-function closeAuthModal(){
-  document.getElementById('authModal').style.display='none';
-}
-function setAuthMode(m){
-  authMode=m;
-  const isReg=m==='register',isKey=m==='key';
-  for(const p of ['','m']){
-    const sBtn=document.getElementById((p?p+'ModeSignInBtn':'modeSignInBtn'));
-    const rBtn=document.getElementById((p?p+'ModeRegBtn':'modeRegBtn'));
-    const kBtn=document.getElementById((p?p+'ModeKeyBtn':'modeKeyBtn'));
-    if(sBtn)sBtn.className=m==='login'?'':'sec';
-    if(rBtn)rBtn.className=isReg?'':'sec';
-    if(kBtn)kBtn.className=isKey?'':'sec';
-    const ef=document.getElementById((p?p+'AuthEmailFields':'authEmailFields'));
-    const kf=document.getElementById((p?p+'AuthKeyFields':'authKeyFields'));
-    const nf=document.getElementById((p?p+'AcctNameIn':'acctNameIn'));
-    const sb=document.getElementById((p?p+'AcctSubmitBtn':'acctSubmitBtn'));
-    if(ef)ef.style.display=isKey?'none':'flex';
-    if(kf)kf.style.display=isKey?'flex':'none';
-    if(nf)nf.style.display=isReg?'block':'none';
-    if(sb)sb.textContent=isReg?'Create Account':(isKey?'Sign In with API Key':'Sign In to Account');
-  }
-}
-
-function switchAccountDevice(id){
-  if(!currentAccount?.devices?.some(d=>d.device_id===id))return;
-  clearDeviceState();selectedDeviceId=id;
-  document.getElementById('setupBanner').style.display='none';
-  renderAccountState(currentAccount);poll();
-}
-function escapeHtml(value){
-  return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-}
-function jsArg(value){
-  return escapeHtml(JSON.stringify(String(value??'')));
-}
-function renderAccountState(user){
-  if((currentAccount?.email||'')!==(user?.email||''))clearPrivateState();
-  currentAccount=user||null;
-  accountKeyVisible=false;renderAccountKey();
-  window.dispatchEvent(new Event(user?'stealth-site-session-changed':'stealth-site-session-ended'));
-  if(!user||!user.devices?.some(d=>d.device_id===selectedDeviceId))selectedDeviceId='';
-  const badge=document.getElementById('acctBadge');
-  const btn=document.getElementById('acctBtn');
-  const outP=document.getElementById('acctSignedOutPanel');
-  const inP=document.getElementById('acctSignedInPanel');
-  const sel=document.getElementById('acctDeviceSelect');
-  const hasPairedPCs=Array.isArray(user?.devices)&&user.devices.length>0;
-  document.getElementById('setupBannerTitle').textContent=user?(hasPairedPCs?'Select your Windows PC':'Pair a Windows PC'):'Sign in to your Stealth Commander account';
-  document.getElementById('setupBannerAccountBtn').textContent=user?'Manage account':'Sign In / Create Account';
-  document.getElementById('setupBannerDescription').textContent=user?(hasPairedPCs?'Select one of your paired Windows PCs from Account. To pair another PC, run the command below on that Windows PC.':'Run the command below in PowerShell on the Windows PC you want to pair, then refresh your paired devices from Account.'):'Sign in to manage your paired Windows PCs. To pair a new PC, run the command below in PowerShell on that Windows PC.';
-  if(!user){
-    document.getElementById('tstatus').textContent='SIGN IN REQUIRED';
-    if(badge)badge.textContent='Sign In';
-    if(btn){btn.textContent='Sign In / Account';btn.className='sec';}
-    if(outP)outP.style.display='grid';
-    if(inP)inP.style.display='none';
-    if(sel)sel.style.display='none';
-    publishDashboardState();
-    return;
-  }
-  if(badge)badge.textContent=user.email;
-  if(btn){btn.textContent=user.email;btn.className='ok';}
-  if(outP)outP.style.display='none';
-  if(inP)inP.style.display='block';
-  document.getElementById('acctEmailVal').textContent=user.email||'—';
-  document.getElementById('acctNameVal').textContent=user.name||user.email.split('@')[0];
-  renderSetupCommand();
-  const devs=Array.isArray(user.devices)?user.devices:[];
-  document.getElementById('acctDevCount').textContent=String(devs.length);
-  const tb=document.getElementById('acctDevsTable');
-  if(tb){
-    tb.innerHTML=devs.length?devs.map(d=>{
-      const id=d.device_id||'';
-      const active=id===selectedDeviceId;
-      return `<tr>
-        <td><strong>${escapeHtml(d.hostname||d.device_id||'Windows PC')}</strong></td>
-        <td>${escapeHtml(d.username||'—')}</td>
-        <td><span class="pill ${d.tunnel_url?'ok':'warn'}">${active?'SELECTED':(d.tunnel_url?'HTTPS TUNNEL':'LOCAL ONLY')}</span></td>
+      function switchAccountDevice(id) {
+        if (!currentAccount?.devices?.some((d) => d.device_id === id)) return;
+        clearDeviceState();
+        selectedDeviceId = id;
+        document.getElementById("setupBanner").style.display = "none";
+        renderAccountState(currentAccount);
+        poll();
+      }
+      function escapeHtml(value) {
+        return String(value ?? "").replace(
+          /[&<>"']/g,
+          (ch) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[ch],
+        );
+      }
+      function jsArg(value) {
+        return escapeHtml(JSON.stringify(String(value ?? "")));
+      }
+      function renderAccountState(user) {
+        if ((currentAccount?.email || "") !== (user?.email || ""))
+          clearPrivateState();
+        currentAccount = user || null;
+        accountKeyVisible = false;
+        renderAccountKey();
+        window.dispatchEvent(
+          new Event(
+            user ?
+              "stealth-site-session-changed"
+            : "stealth-site-session-ended",
+          ),
+        );
+        if (
+          !user ||
+          !user.devices?.some((d) => d.device_id === selectedDeviceId)
+        )
+          selectedDeviceId = "";
+        const badge = document.getElementById("acctBadge");
+        const btn = document.getElementById("acctBtn");
+        const outP = document.getElementById("acctSignedOutPanel");
+        const inP = document.getElementById("acctSignedInPanel");
+        const sel = document.getElementById("acctDeviceSelect");
+        const hasPairedPCs =
+          Array.isArray(user?.devices) && user.devices.length > 0;
+        document.getElementById("setupBannerTitle").textContent =
+          user ?
+            hasPairedPCs ? "Select your Windows PC"
+            : "Pair a Windows PC"
+          : "Sign in to your Stealth Commander account";
+        document.getElementById("setupBannerAccountBtn").textContent =
+          user ? "Manage account" : "Sign In / Create Account";
+        document.getElementById("setupBannerDescription").textContent =
+          user ?
+            hasPairedPCs ?
+              "Select one of your paired Windows PCs from Account. To pair another PC, run the command below on that Windows PC."
+            : "Run the command below in PowerShell on the Windows PC you want to pair, then refresh your paired devices from Account."
+          : "Sign in to manage your paired Windows PCs. To pair a new PC, run the command below in PowerShell on that Windows PC.";
+        if (!user) {
+          document.getElementById("tstatus").textContent = "SIGN IN REQUIRED";
+          if (badge) badge.textContent = "Sign In";
+          if (btn) {
+            btn.setAttribute("aria-label", "Account");
+            btn.setAttribute("title", "Account");
+          }
+          if (outP) outP.style.display = "grid";
+          if (inP) inP.style.display = "none";
+          if (sel) sel.style.display = "none";
+          publishDashboardState();
+          return;
+        }
+        if (badge) badge.textContent = "";
+        const displayName = user.name || user.email.split("@")[0];
+        if (btn) {
+          btn.setAttribute("aria-label", "Account menu");
+          btn.setAttribute("title", displayName);
+        }
+        const pInit = document.getElementById("profileAvatarInitial");
+        if (pInit) pInit.textContent = (displayName[0] || "A").toUpperCase();
+        const pName = document.getElementById("profileMenuName");
+        if (pName) pName.textContent = displayName;
+        const pEmail = document.getElementById("profileMenuEmail");
+        if (pEmail) pEmail.textContent = user.email || "";
+        if (outP) outP.style.display = "none";
+        if (inP) inP.style.display = "block";
+        document.getElementById("acctEmailVal").textContent = user.email || "—";
+        document.getElementById("acctNameVal").textContent =
+          user.name || user.email.split("@")[0];
+        renderSetupCommand();
+        const devs = Array.isArray(user.devices) ? user.devices : [];
+        document.getElementById("acctDevCount").textContent = String(
+          devs.length,
+        );
+        const tb = document.getElementById("acctDevsTable");
+        if (tb) {
+          tb.innerHTML =
+            devs.length ?
+              devs
+                .map((d) => {
+                  const id = d.device_id || "";
+                  const active = id === selectedDeviceId;
+                  return `<tr>
+        <td><strong>${escapeHtml(d.hostname || d.device_id || "Windows PC")}</strong></td>
+        <td>${escapeHtml(d.username || "—")}</td>
+        <td><span class="pill ${d.tunnel_url ? "ok" : "warn"}">${
+          active ? "SELECTED"
+          : d.tunnel_url ? "HTTPS TUNNEL"
+          : "LOCAL ONLY"
+        }</span></td>
         <td class="row">
-          ${id?`<button class="${active?'ok':'sec'}" onclick="switchAccountDevice(${jsArg(id)})">${active?'Selected':'Use PC'}</button>`:''}
-          <button class="danger" onclick="unlinkAccountDevice(${jsArg(d.device_id||d.hostname)})">Unlink</button>
+          ${id ? `<button class="${active ? "ok" : "sec"}" onclick="switchAccountDevice(${jsArg(id)})">${active ? "Selected" : "Use PC"}</button>` : ""}
+          <button class="danger" onclick="unlinkAccountDevice(${jsArg(d.device_id || d.hostname)})">Unlink</button>
         </td>
       </tr>`;
-    }).join(''):'<tr><td colspan="4" style="color:#aca1bd">No Windows PCs linked yet. Run the Setup Command on your PC.</td></tr>';
-  }
-  if(sel){
-    if(devs.length){
-      sel.style.display='inline-block';
-      sel.innerHTML=devs.map(d=>{
-        const id=d.device_id||'';
-        return `<option value="${escapeHtml(id)}" ${id===selectedDeviceId?'selected':''}>PC: ${escapeHtml(d.hostname||d.device_id)}</option>`;
-      }).join('');
-    }else{
-      sel.style.display='none';
-    }
-  }
-  publishDashboardState();
-}
-
-async function loadAccountMe(forceSwitch=false){
-  const epoch=accountEpoch;
-  try{
-    const r=await accountRequest('/api/auth/me');
-    const j=await r.json();
-    if(epoch!==accountEpoch)return null;
-    if(!r.ok||!j.ok||!j.user){clearPrivateState();renderAccountState(null);return null;}
-    renderAccountState(j.user);
-    const devs=Array.isArray(j.user.devices)?j.user.devices:[];
-    if(forceSwitch||!selectedDeviceId)selectedDeviceId=devs[0]?.device_id||'';
-    renderAccountState(j.user);
-    await loadBilling();
-    return j.user;
-  }catch(_){if(epoch===accountEpoch){clearPrivateState();renderAccountState(null);}return null;}
-}
-async function submitAuth(source){
-  const p=source==='modal'?'m':'';
-  const email=(document.getElementById(p?p+'AcctEmailIn':'acctEmailIn')?.value||'').trim();
-  const password=(document.getElementById(p?p+'AcctPassIn':'acctPassIn')?.value||'');
-  const name=(document.getElementById(p?p+'AcctNameIn':'acctNameIn')?.value||'').trim();
-  const apiKey=(document.getElementById(p?p+'AcctKeyIn':'acctKeyIn')?.value||'').trim();
-  const msgEl=document.getElementById(p?p+'AcctAuthMsg':'acctAuthMsg');
-  if(msgEl)msgEl.textContent='Authenticating...';
-  const ep=authMode==='register'?'/api/auth/register':'/api/auth/login';
-  const payload=authMode==='key'?{api_key:apiKey}:{email,password,name};
-  clearPrivateState();renderAccountState(null);
-  try{
-    const r=await accountRequest(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-    const j=await r.json();
-    if(!r.ok||!j.ok){
-      if(msgEl)msgEl.textContent=j.error||'Authentication failed';
-      return;
-    }
-    setAuthToken();
-    if(msgEl)msgEl.textContent='';
-    closeAuthModal();
-    renderAccountState(j.user);
-    toast('Signed in as '+j.user.email);
-    await loadAccountMe(true);
-    poll();
-  }catch(e){
-    if(msgEl)msgEl.textContent='Network error: '+e;
-  }
-}
-
-async function logoutAccount(){
-  clearPrivateState();renderAccountState(null);
-  try{await accountRequest('/api/auth/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});}catch(_){}
-  toast('Signed out');
-}
-async function rotateApiKey(){
-  try{
-    const r=await accountRequest('/api/account/rotate-key',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
-    const j=await r.json();
-    if(!r.ok||!j.ok)throw new Error(j.error||'Key rotation failed.');
-    clearPrivateState();renderAccountState(null);toast('Key rotated. Sign in and pair your PC again.');
-  }catch(e){toast(e.message);}
-}
-async function unlinkAccountDevice(deviceId){
-  if(!currentAccount?.devices?.some(d=>d.device_id===deviceId))return;
-  if(selectedDeviceId===deviceId)clearDeviceState();
-  try{
-    const r=await accountRequest('/api/account/devices',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({device_id:deviceId})});
-    const j=await r.json();
-    if(!r.ok||!j.ok)throw new Error(j.error||'Unlink failed.');
-    renderAccountState(j.user);toast('PC unlinked');
-  }catch(e){toast(e.message);}
-}
-async function loadBilling(){
-  if(!currentAccount)return;
-  const epoch=accountEpoch;
-  try{
-    const r=await accountRequest('/api/billing/status');const j=await r.json();
-    if(epoch!==accountEpoch)return;
-    if(!r.ok||j.mode!=='test'||j.accessAllowed!==false)throw new Error('Test billing unavailable.');
-    billingCsrf=j.csrfToken;
-    document.getElementById('billingStatus').textContent=j.testSubscriptionActive?'Test subscription active':'No active test subscription';
-  }catch(_){if(epoch===accountEpoch){billingCsrf='';document.getElementById('billingStatus').textContent='Test billing unavailable';}}
-}
-async function openBilling(kind){
-  if(!['checkout','portal'].includes(kind)||!currentAccount)return;
-  const epoch=accountEpoch;
-  try{
-    if(!billingCsrf)await loadBilling();
-    if(!billingCsrf||epoch!==accountEpoch)throw new Error('Sign in again.');
-    const r=await accountRequest('/api/billing/'+kind,{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':billingCsrf},body:'{}'});
-    const j=await r.json();
-    if(epoch!==accountEpoch)return;
-    if(!r.ok||j.mode!=='test'||j.accessAllowed!==false)throw new Error(j.error||'Test billing request failed.');
-    const u=new URL(j.url);const expected=kind==='checkout'?'checkout.stripe.com':'billing.stripe.com';
-    if(u.protocol!=='https:'||u.hostname!==expected||u.username||u.password||u.port)throw new Error('Invalid Stripe destination.');
-    location.assign(u.href);
-  }catch(e){toast(e.message);}
-}
-async function initApiBase(){
-  try{for(const key of ['sc_auth_token','sc_remote_api','sc_selected_device'])localStorage.removeItem(key);}catch(_){}
-  if(location.hash)history.replaceState(null,'',location.pathname);
-  await loadAccountMe(false);
-  document.getElementById('mcpUrlCode').textContent='https://stealthcommander.pages.dev/mcp';
-}
-const cursorCfg=btoa(JSON.stringify({command:"cmd",args:["/d","/c","stealth-commander","serve"]}));
-document.getElementById('cursorLink').href='cursor://anysphere.cursor-deeplink/mcp/install?name=stealth-commander&config='+encodeURIComponent(cursorCfg);
-document.getElementById('vscodeLink').href='vscode:mcp/install?'+encodeURIComponent(JSON.stringify({name:'stealth-commander',type:'stdio',command:'cmd',args:['/d','/c','stealth-commander','serve']}));
-
-async function act(kind,extra={}){
-  if(!currentAccount||!selectedDeviceId){toast('Sign in and choose your paired PC.');return;}
-  const epoch=accountEpoch;
-  toast('Running '+kind+'...');
-  const body={kind,target:document.getElementById('appPath')?.value.trim()||'',cmd:document.getElementById('cmdIn')?.value.trim()||'',...extra};
-  try{
-    const r=await pcRequest('/action','POST',body);
-    const j=await r.json();
-    if(epoch!==accountEpoch)return;
-    if(kind==='doctor'){document.getElementById('diagOut').textContent=JSON.stringify(j,null,2);}
-    else if(out){out.style.display='block';out.textContent=JSON.stringify(j,null,2);}
-    toast(j.ok!==false?'Completed '+kind:'Action error');
-    poll();
-  }catch(e){toast('Error: '+e);}
-}
-async function saveSettings(){
-  await act('save_settings',{settings:{
-    target_fps:Number(document.getElementById('setFps').value),
-    auto_start_dashboard:document.getElementById('setAutoDash').value==='true',
-    auto_publish_pages:false
-  }});
-}
-
-async function refreshCardFrame(d,c,epoch){
-  if(c.streaming||!/^[A-Za-z0-9_-]{1,128}$/.test(d.id))return;
-  c.streaming=true;
-  try{
-    let frame;
-    try{
-      frame=await pcRequest('/frame/'+d.id+'.jpg');
-    }catch(_err){
-      frame=await pcRequest('/stream/'+d.id+'.mjpg');
-    }
-    const blob=await frame.blob();
-    if(epoch===accountEpoch&&cards.get(d.id)===c){
-      const nextUrl=URL.createObjectURL(blob);
-      const prevUrl=c.objectUrl;
-      c.objectUrl=nextUrl;
-      c.img.src=nextUrl;
-      c.img.style.opacity='1';
-      if(prevUrl)setTimeout(()=>URL.revokeObjectURL(prevUrl),1500);
-      const zm=document.getElementById('zoomModal');
-      if(zm&&zm.style.display==='flex'&&zm.dataset.desktopId===d.id){
-        document.getElementById('zoomImg').src=nextUrl;
+                })
+                .join("")
+            : '<tr><td colspan="4" style="color:#aca1bd">No Windows PCs linked yet. Run the Setup Command on your PC.</td></tr>';
+        }
+        if (sel) {
+          if (devs.length) {
+            sel.style.display = "inline-block";
+            sel.innerHTML = devs
+              .map((d) => {
+                const id = d.device_id || "";
+                return `<option value="${escapeHtml(id)}" ${id === selectedDeviceId ? "selected" : ""}>PC: ${escapeHtml(d.hostname || d.device_id)}</option>`;
+              })
+              .join("");
+          } else {
+            sel.style.display = "none";
+          }
+        }
+        publishDashboardState();
       }
-    }
-  }catch(_){}
-  finally{c.streaming=false;}
-}
 
-async function poll(){
-  if(polling)return;
-  const connPill=document.getElementById('liveConnPill');
-  const statusTxt=document.getElementById('liveStatusText');
-  const emptyBox=document.getElementById('liveEmptyState');
-  const emptyMsg=document.getElementById('liveEmptyMsg');
-  if(!currentAccount||!selectedDeviceId){
-    document.getElementById('setupBanner').style.display='flex';
-    document.getElementById('tstatus').textContent=currentAccount?'CHOOSE YOUR PC':'SIGN IN REQUIRED';
-    document.getElementById('tstatus').className='pill warn';
-    if(connPill){connPill.textContent=currentAccount?'NO PC SELECTED':'SIGNED OUT';connPill.className='pill warn';}
-    if(statusTxt)statusTxt.textContent=currentAccount?'Select a paired Windows PC from the header or Account tab.':'Sign in to view active hidden desktops on your Windows PC.';
-    dashboardTelemetry=null;publishDashboardState();return;
-  }
-  polling=true;
-  const epoch=accountEpoch;
-  try{
-    const r=await pcRequest('/meta');
-    const j=await r.json();
-    if(epoch!==accountEpoch)return;
-    document.getElementById('setupBanner').style.display='none';
-    const dev=j.device||{};
-    document.getElementById('host').textContent='Stealth Commander · '+(dev.hostname||'PC');
-    document.getElementById('k-host').textContent=dev.hostname||'PC';
-    const tunOk=Boolean(dev.tunnel_online);
-    document.getElementById('k-tun').textContent=tunOk?'Authenticated remote access':'Local only';
-    document.getElementById('tstatus').textContent=tunOk?'REMOTE ACCESS (AUTH REQUIRED)':'LOCAL ONLY';
-    document.getElementById('tstatus').className=tunOk?'pill warn':'pill ok';
-    const killBtn=document.getElementById('killTunBtn');
-    if(killBtn)killBtn.style.display=tunOk?'inline-block':'none';
-    document.getElementById('openDash').removeAttribute('href');
-    if(dev.direct_tunnel_url){
-      document.getElementById('mcpUrlCode').textContent='https://stealthcommander.pages.dev/mcp';
-    }
+      async function loadAccountMe(forceSwitch = false) {
+        const epoch = accountEpoch;
+        try {
+          const r = await accountRequest("/api/auth/me");
+          const j = await r.json();
+          if (epoch !== accountEpoch) return null;
+          if (!r.ok || !j.ok || !j.user) {
+            clearPrivateState();
+            renderAccountState(null);
+            return null;
+          }
+          renderAccountState(j.user);
+          const devs = Array.isArray(j.user.devices) ? j.user.devices : [];
+          if (forceSwitch || !selectedDeviceId)
+            selectedDeviceId = devs[0]?.device_id || "";
+          renderAccountState(j.user);
+          await loadBilling();
+          return j.user;
+        } catch (_) {
+          if (epoch === accountEpoch) {
+            clearPrivateState();
+            renderAccountState(null);
+          }
+          return null;
+        }
+      }
+      async function submitAuth(source) {
+        const p = source === "modal" ? "m" : "";
+        const email = (
+          document.getElementById(p ? p + "AcctEmailIn" : "acctEmailIn")
+            ?.value || ""
+        ).trim();
+        const password =
+          document.getElementById(p ? p + "AcctPassIn" : "acctPassIn")?.value ||
+          "";
+        const name = (
+          document.getElementById(p ? p + "AcctNameIn" : "acctNameIn")?.value ||
+          ""
+        ).trim();
+        const apiKey = (
+          document.getElementById(p ? p + "AcctKeyIn" : "acctKeyIn")?.value ||
+          ""
+        ).trim();
+        const msgEl = document.getElementById(
+          p ? p + "AcctAuthMsg" : "acctAuthMsg",
+        );
+        if (msgEl) msgEl.textContent = "Authenticating...";
+        const ep =
+          authMode === "register" ? "/api/auth/register" : "/api/auth/login";
+        const payload =
+          authMode === "key" ? { api_key: apiKey } : { email, password, name };
+        clearPrivateState();
+        renderAccountState(null);
+        try {
+          const r = await accountRequest(ep, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const j = await r.json();
+          if (!r.ok || !j.ok) {
+            if (msgEl) msgEl.textContent = j.error || "Authentication failed";
+            return;
+          }
+          setAuthToken();
+          if (msgEl) msgEl.textContent = "";
+          closeAuthModal();
+          renderAccountState(j.user);
+          toast("Signed in as " + j.user.email);
+          await loadAccountMe(true);
+          poll();
+        } catch (e) {
+          if (msgEl) msgEl.textContent = "Network error: " + e;
+        }
+      }
 
-    const list=j.desktops||[];
-    const activeCount=list.filter(d=>d.state==='live'||d.state==='stale').length;
-    const liveCount=list.length;
-    document.getElementById('dcount').textContent=liveCount;
-    document.getElementById('k-desk').textContent=liveCount+' active';
-    if(connPill){connPill.textContent='PC ONLINE · '+liveCount+' RUNNING';connPill.className='pill ok';}
-    if(statusTxt)statusTxt.textContent=`Connected to ${dev.hostname||'Windows PC'} · ${activeCount} streaming / ${liveCount} total · Updated ${new Date().toLocaleTimeString()}`;
-    if(emptyBox){
-      emptyBox.style.display=list.length?'none':'flex';
-      if(emptyMsg)emptyMsg.textContent=`Connected to ${dev.hostname||'Windows PC'} — 0 hidden desktops currently running. Launch one above or run a task from Antigravity, Codex/GPT, Claude, or Droid and it will appear here automatically.`;
-    }
+      async function logoutAccount() {
+        clearPrivateState();
+        renderAccountState(null);
+        try {
+          await accountRequest("/api/auth/logout", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: "{}",
+          });
+        } catch (_) {}
+        location.assign("/");
+      }
+      async function rotateApiKey() {
+        try {
+          const r = await accountRequest("/api/account/rotate-key", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: "{}",
+          });
+          const j = await r.json();
+          if (!r.ok || !j.ok)
+            throw new Error(j.error || "Key rotation failed.");
+          clearPrivateState();
+          renderAccountState(null);
+          toast("Key rotated. Sign in and pair your PC again.");
+        } catch (e) {
+          toast(e.message);
+        }
+      }
+      async function unlinkAccountDevice(deviceId) {
+        if (!currentAccount?.devices?.some((d) => d.device_id === deviceId))
+          return;
+        if (selectedDeviceId === deviceId) clearDeviceState();
+        try {
+          const r = await accountRequest("/api/account/devices", {
+            method: "DELETE",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ device_id: deviceId }),
+          });
+          const j = await r.json();
+          if (!r.ok || !j.ok) throw new Error(j.error || "Unlink failed.");
+          renderAccountState(j.user);
+          toast("PC unlinked");
+        } catch (e) {
+          toast(e.message);
+        }
+      }
+      async function loadBilling() {
+        if (!currentAccount) return;
+        const epoch = accountEpoch;
+        try {
+          const r = await accountRequest("/api/billing/status");
+          const j = await r.json();
+          if (epoch !== accountEpoch) return;
+          if (!r.ok || j.mode !== "test" || j.accessAllowed !== false)
+            throw new Error("Test billing unavailable.");
+          billingCsrf = j.csrfToken;
+          document.getElementById("billingStatus").textContent =
+            j.testSubscriptionActive ?
+              "Test subscription active"
+            : "No active test subscription";
+        } catch (_) {
+          if (epoch === accountEpoch) {
+            billingCsrf = "";
+            document.getElementById("billingStatus").textContent =
+              "Test billing unavailable";
+          }
+        }
+      }
+      async function openBilling(kind) {
+        if (!["checkout", "portal"].includes(kind) || !currentAccount) return;
+        const epoch = accountEpoch;
+        try {
+          if (!billingCsrf) await loadBilling();
+          if (!billingCsrf || epoch !== accountEpoch)
+            throw new Error("Sign in again.");
+          const r = await accountRequest("/api/billing/" + kind, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-CSRF-Token": billingCsrf,
+            },
+            body: "{}",
+          });
+          const j = await r.json();
+          if (epoch !== accountEpoch) return;
+          if (!r.ok || j.mode !== "test" || j.accessAllowed !== false)
+            throw new Error(j.error || "Test billing request failed.");
+          const u = new URL(j.url);
+          const expected =
+            kind === "checkout" ? "checkout.stripe.com" : "billing.stripe.com";
+          if (
+            u.protocol !== "https:" ||
+            u.hostname !== expected ||
+            u.username ||
+            u.password ||
+            u.port
+          )
+            throw new Error("Invalid Stripe destination.");
+          location.assign(u.href);
+        } catch (e) {
+          toast(e.message);
+        }
+      }
+      async function initApiBase() {
+        try {
+          for (const key of [
+            "sc_auth_token",
+            "sc_remote_api",
+            "sc_selected_device",
+          ])
+            localStorage.removeItem(key);
+        } catch (_) {}
+        if (location.hash) history.replaceState(null, "", location.pathname);
+        await loadAccountMe(false);
+        document.getElementById("mcpUrlCode").textContent =
+          "https://stealthcommander.pages.dev/mcp";
+      }
+      const cursorCfg = btoa(
+        JSON.stringify({
+          command: "cmd",
+          args: ["/d", "/c", "stealth-commander", "serve"],
+        }),
+      );
+      document.getElementById("cursorLink").href =
+        "cursor://anysphere.cursor-deeplink/mcp/install?name=stealth-commander&config=" +
+        encodeURIComponent(cursorCfg);
+      document.getElementById("vscodeLink").href =
+        "vscode:mcp/install?" +
+        encodeURIComponent(
+          JSON.stringify({
+            name: "stealth-commander",
+            type: "stdio",
+            command: "cmd",
+            args: ["/d", "/c", "stealth-commander", "serve"],
+          }),
+        );
 
-    const clients=j.clients||[];
-    const connCount=clients.filter(c=>c.connected).length;
-    document.getElementById('k-cli').textContent=connCount+' / '+clients.length;
-    dashboardTelemetry={liveCount,connectedClients:connCount,totalClients:clients.length};publishDashboardState();
-    document.getElementById('cliTable').innerHTML=clients.map(c=>`<tr>
+      async function act(kind, extra = {}) {
+        if (!currentAccount || !selectedDeviceId) {
+          toast("Sign in and choose your paired PC.");
+          return;
+        }
+        const epoch = accountEpoch;
+        toast("Running " + kind + "...");
+        const body = {
+          kind,
+          target: document.getElementById("appPath")?.value.trim() || "",
+          cmd: document.getElementById("cmdIn")?.value.trim() || "",
+          ...extra,
+        };
+        try {
+          const r = await pcRequest("/action", "POST", body);
+          const j = await r.json();
+          if (epoch !== accountEpoch) return;
+          if (kind === "doctor") {
+            document.getElementById("diagOut").textContent = JSON.stringify(
+              j,
+              null,
+              2,
+            );
+          } else if (out) {
+            out.style.display = "block";
+            out.textContent = JSON.stringify(j, null, 2);
+          }
+          toast(j.ok !== false ? "Completed " + kind : "Action error");
+          poll();
+        } catch (e) {
+          toast("Error: " + e);
+        }
+      }
+      async function saveSettings() {
+        await act("save_settings", {
+          settings: {
+            target_fps: Number(document.getElementById("setFps").value),
+            auto_start_dashboard:
+              document.getElementById("setAutoDash").value === "true",
+            auto_publish_pages: false,
+          },
+        });
+      }
+
+      async function refreshCardFrame(d, c, epoch) {
+        if (c.streaming || !/^[A-Za-z0-9_-]{1,128}$/.test(d.id)) return;
+        c.streaming = true;
+        try {
+          let frame;
+          try {
+            frame = await pcRequest("/frame/" + d.id + ".jpg");
+          } catch (_err) {
+            frame = await pcRequest("/stream/" + d.id + ".mjpg");
+          }
+          const blob = await frame.blob();
+          if (epoch === accountEpoch && cards.get(d.id) === c) {
+            const nextUrl = URL.createObjectURL(blob);
+            const prevUrl = c.objectUrl;
+            c.objectUrl = nextUrl;
+            c.img.src = nextUrl;
+            c.img.style.opacity = "1";
+            if (prevUrl) setTimeout(() => URL.revokeObjectURL(prevUrl), 1500);
+            const zm = document.getElementById("zoomModal");
+            if (
+              zm &&
+              zm.style.display === "flex" &&
+              zm.dataset.desktopId === d.id
+            ) {
+              document.getElementById("zoomImg").src = nextUrl;
+            }
+          }
+        } catch (_) {
+        } finally {
+          c.streaming = false;
+        }
+      }
+
+      async function poll() {
+        if (polling) return;
+        const connPill = document.getElementById("liveConnPill");
+        const statusTxt = document.getElementById("liveStatusText");
+        const emptyBox = document.getElementById("liveEmptyState");
+        const emptyMsg = document.getElementById("liveEmptyMsg");
+        if (!currentAccount || !selectedDeviceId) {
+          document.getElementById("setupBanner").style.display = "flex";
+          document.getElementById("tstatus").textContent =
+            currentAccount ? "CHOOSE YOUR PC" : "SIGN IN REQUIRED";
+          document.getElementById("tstatus").className = "pill warn";
+          if (connPill) {
+            connPill.textContent =
+              currentAccount ? "NO PC SELECTED" : "SIGNED OUT";
+            connPill.className = "pill warn";
+          }
+          if (statusTxt)
+            statusTxt.textContent =
+              currentAccount ?
+                "Select a paired Windows PC from the header or Account tab."
+              : "Sign in to view active hidden desktops on your Windows PC.";
+          dashboardTelemetry = null;
+          publishDashboardState();
+          return;
+        }
+        polling = true;
+        const epoch = accountEpoch;
+        try {
+          const r = await pcRequest("/meta");
+          const j = await r.json();
+          if (epoch !== accountEpoch) return;
+          document.getElementById("setupBanner").style.display = "none";
+          const dev = j.device || {};
+          document.getElementById("host").textContent =
+            "Stealth Commander · " + (dev.hostname || "PC");
+          document.getElementById("k-host").textContent = dev.hostname || "PC";
+          const tunOk = Boolean(dev.tunnel_online);
+          document.getElementById("k-tun").textContent =
+            tunOk ? "Authenticated remote access" : "Local only";
+          document.getElementById("tstatus").textContent =
+            tunOk ? "REMOTE ACCESS (AUTH REQUIRED)" : "LOCAL ONLY";
+          document.getElementById("tstatus").className =
+            tunOk ? "pill warn" : "pill ok";
+          const killBtn = document.getElementById("killTunBtn");
+          if (killBtn) killBtn.style.display = tunOk ? "inline-block" : "none";
+          document.getElementById("openDash").removeAttribute("href");
+          if (dev.direct_tunnel_url) {
+            document.getElementById("mcpUrlCode").textContent =
+              "https://stealthcommander.pages.dev/mcp";
+          }
+
+          const list = j.desktops || [];
+          const activeCount = list.filter(
+            (d) => d.state === "live" || d.state === "stale",
+          ).length;
+          const liveCount = list.length;
+          document.getElementById("dcount").textContent = liveCount;
+          document.getElementById("k-desk").textContent = liveCount + " active";
+          if (connPill) {
+            connPill.textContent = "PC ONLINE · " + liveCount + " RUNNING";
+            connPill.className = "pill ok";
+          }
+          if (statusTxt)
+            statusTxt.textContent = `Connected to ${dev.hostname || "Windows PC"} · ${activeCount} streaming / ${liveCount} total · Updated ${new Date().toLocaleTimeString()}`;
+          if (emptyBox) {
+            emptyBox.style.display = list.length ? "none" : "flex";
+            if (emptyMsg)
+              emptyMsg.textContent = `Connected to ${dev.hostname || "Windows PC"} — 0 hidden desktops currently running. Launch one above or run a task from Antigravity, Codex/GPT, Claude, or Droid and it will appear here automatically.`;
+          }
+
+          const clients = j.clients || [];
+          const connCount = clients.filter((c) => c.connected).length;
+          document.getElementById("k-cli").textContent =
+            connCount + " / " + clients.length;
+          dashboardTelemetry = {
+            liveCount,
+            connectedClients: connCount,
+            totalClients: clients.length,
+          };
+          publishDashboardState();
+          document.getElementById("cliTable").innerHTML = clients
+            .map(
+              (c) => `<tr>
       <td><strong>${escapeHtml(c.name)}</strong></td>
-      <td><span class="pill ${c.connected?'ok':'warn'}">${c.connected?'CONFIGURED':'NOT CONFIGURED'}</span></td>
+      <td><span class="pill ${c.connected ? "ok" : "warn"}">${c.connected ? "CONFIGURED" : "NOT CONFIGURED"}</span></td>
       <td style="color:#aca1bd;font-family:monospace;font-size:11px">${escapeHtml(c.config_path)}</td>
       <td><button class="sec" onclick="act('sync_clients')">Update configs</button></td>
-    </tr>`).join('');
+    </tr>`,
+            )
+            .join("");
 
-    const devs=j.devices||[];
-    document.getElementById('devTable').innerHTML=devs.map(d=>`<tr>
-      <td><strong>${escapeHtml(d.name)}</strong>${d.task&&d.kind!=='host'?`<div style="font-size:11px;color:#c9b4d9">${escapeHtml(d.task)}</div>`:''}</td>
-      <td>${d.kind==='host'?'Windows Host PC':escapeHtml(d.owner_ai||'Hidden Desktop')}</td>
-      <td><span class="pill ${d.online&&!d.needs_reconnect?'ok':'warn'}">${escapeHtml(d.status_text||(d.online?'ONLINE':'NEEDS RECONNECT'))}</span></td>
-      <td style="color:#aca1bd;font-size:11px">${escapeHtml(d.telemetry||d.endpoint||'—')}</td>
+          const devs = j.devices || [];
+          document.getElementById("devTable").innerHTML = devs
+            .map(
+              (d) => `<tr>
+      <td><strong>${escapeHtml(d.name)}</strong>${d.task && d.kind !== "host" ? `<div style="font-size:11px;color:#c9b4d9">${escapeHtml(d.task)}</div>` : ""}</td>
+      <td>${d.kind === "host" ? "Windows Host PC" : escapeHtml(d.owner_ai || "Hidden Desktop")}</td>
+      <td><span class="pill ${d.online && !d.needs_reconnect ? "ok" : "warn"}">${escapeHtml(d.status_text || (d.online ? "ONLINE" : "NEEDS RECONNECT"))}</span></td>
+      <td style="color:#aca1bd;font-size:11px">${escapeHtml(d.telemetry || d.endpoint || "—")}</td>
       <td class="row">
         <button class="sec" onclick="act('reconnect_device',{device_id:${jsArg(d.id)}})">Reconnect</button>
-        ${d.kind==='host'?`<button class="sec" onclick="act('doctor')">Ping / Doctor</button>`:`<button class="sec" onclick="showTab('live',document.querySelector('[data-tab=live]'))">Live View</button><button class="danger" onclick="act('remove_device',{device_id:${jsArg(d.id)}})">Stop & Clean Up</button>`}
+        ${d.kind === "host" ? `<button class="sec" onclick="act('doctor')">Ping / Doctor</button>` : `<button class="sec" onclick="showTab('live',document.querySelector('[data-tab=live]'))">Live View</button><button class="danger" onclick="act('remove_device',{device_id:${jsArg(d.id)}})">Stop & Clean Up</button>`}
       </td>
-    </tr>`).join('');
+    </tr>`,
+            )
+            .join("");
 
-    const u=j.usage||{};
-    document.getElementById('u-calls').textContent=u.total_calls||0;
-    document.getElementById('u-tools').textContent=u.tools_count??'Not checked';
-    const evs=u.recent_events||[];
-    document.getElementById('usageTable').innerHTML=evs.length?evs.map(e=>`<tr>
+          const u = j.usage || {};
+          document.getElementById("u-calls").textContent = u.total_calls || 0;
+          document.getElementById("u-tools").textContent =
+            u.tools_count ?? "Not checked";
+          const evs = u.recent_events || [];
+          document.getElementById("usageTable").innerHTML =
+            evs.length ?
+              evs
+                .map(
+                  (e) => `<tr>
       <td style="color:#aca1bd">${escapeHtml(e.time)}</td>
       <td><strong>${escapeHtml(e.tool)}</strong></td>
-      <td><span class="pill ${e.ok?'ok':'warn'}">${e.ok?'OK':'ERR'}</span></td>
+      <td><span class="pill ${e.ok ? "ok" : "warn"}">${e.ok ? "OK" : "ERR"}</span></td>
       <td>${escapeHtml(e.ms)} ms</td>
-      <td style="color:#aca1bd;font-family:monospace;font-size:11px">${escapeHtml(e.summary||'')}</td>
-    </tr>`).join(''):'<tr><td colspan="5" style="color:#aca1bd">No recent tool calls recorded yet.</td></tr>';
+      <td style="color:#aca1bd;font-family:monospace;font-size:11px">${escapeHtml(e.summary || "")}</td>
+    </tr>`,
+                )
+                .join("")
+            : '<tr><td colspan="5" style="color:#aca1bd">No recent tool calls recorded yet.</td></tr>';
 
-    const seen=new Set();
-    const frameTasks=[];
-    for(const d of list){
-      seen.add(d.id);
-      let c=cards.get(d.id);
-      if(!c){
-        const node=document.createElement('article');node.className='card';
-        const hd=document.createElement('div');hd.className='card-hd';
-        const left=document.createElement('div');left.style.cssText='display:flex;flex-direction:column;gap:4px;min-width:0';
-        const titleRow=document.createElement('div');titleRow.style.cssText='display:flex;align-items:center;gap:8px;flex-wrap:wrap';
-        const owner=document.createElement('span');owner.className='pill ok';
-        const title=document.createElement('span');title.style.cssText='font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:260px';
-        const sub=document.createElement('div');sub.style.cssText='font:11px/1.35 var(--mono);color:#9f8bb1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
-        titleRow.append(owner,title);
-        left.append(titleRow,sub);
-        const st=document.createElement('span');st.className='pill ok';
-        hd.append(left,st);
-        const img=document.createElement('img');
-        img.alt='Live hidden desktop preview';
-        img.style.cursor='zoom-in';
-        img.title='Click to expand fullscreen';
-        const winBar=document.createElement('div');winBar.style.cssText='padding:8px 13px 0;font:11px/1.4 var(--mono);color:#c7b7d8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
-        const meta=document.createElement('div');meta.className='meta';
-        node.append(hd,img,winBar,meta);grid.appendChild(node);
-        c={node,owner,title,sub,st,img,winBar,meta,streaming:false};
-        img.onclick=()=>{
-          if(!c.objectUrl)return;
-          const zm=document.getElementById('zoomModal');
-          zm.dataset.desktopId=d.id;
-          document.getElementById('zoomTitle').textContent=`${c.owner.textContent} · ${c.title.textContent}`;
-          document.getElementById('zoomImg').src=c.objectUrl;
-          zm.style.display='flex';
-        };
-        img.onerror=()=>{c.streaming=false;};
-        cards.set(d.id,c);
-      }
-      c.owner.textContent=d.owner_ai||'Local';
-      c.title.textContent=d.task||d.name;
-      c.sub.textContent=d.name+(d.session_kind?' · '+d.session_kind:'');
-      c.st.textContent=d.state==='live'?'LIVE':(d.state==='stale'?'IDLE / STALE':'STARTING');
-      c.st.className='pill '+(d.state==='live'?'ok':'warn');
-      const winTitles=(d.windows||[]).map(w=>w&&w.title).filter(Boolean);
-      c.winBar.textContent=winTitles.length?'Windows: '+winTitles.join(' | '):'Windows: (hidden surface active)';
+          const seen = new Set();
+          const frameTasks = [];
+          for (const d of list) {
+            seen.add(d.id);
+            let c = cards.get(d.id);
+            if (!c) {
+              const node = document.createElement("article");
+              node.className = "card";
+              const hd = document.createElement("div");
+              hd.className = "card-hd";
+              const left = document.createElement("div");
+              left.style.cssText =
+                "display:flex;flex-direction:column;gap:4px;min-width:0";
+              const titleRow = document.createElement("div");
+              titleRow.style.cssText =
+                "display:flex;align-items:center;gap:8px;flex-wrap:wrap";
+              const owner = document.createElement("span");
+              owner.className = "pill ok";
+              const title = document.createElement("span");
+              title.style.cssText =
+                "font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:260px";
+              const sub = document.createElement("div");
+              sub.style.cssText =
+                "font:11px/1.35 var(--mono);color:#9f8bb1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
+              titleRow.append(owner, title);
+              left.append(titleRow, sub);
+              const st = document.createElement("span");
+              st.className = "pill ok";
+              hd.append(left, st);
+              const img = document.createElement("img");
+              img.alt = "Live hidden desktop preview";
+              img.style.cursor = "zoom-in";
+              img.title = "Click to expand fullscreen";
+              const winBar = document.createElement("div");
+              winBar.style.cssText =
+                "padding:8px 13px 0;font:11px/1.4 var(--mono);color:#c7b7d8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
+              const meta = document.createElement("div");
+              meta.className = "meta";
+              node.append(hd, img, winBar, meta);
+              grid.appendChild(node);
+              c = {
+                node,
+                owner,
+                title,
+                sub,
+                st,
+                img,
+                winBar,
+                meta,
+                streaming: false,
+              };
+              img.onclick = () => {
+                if (!c.objectUrl) return;
+                const zm = document.getElementById("zoomModal");
+                zm.dataset.desktopId = d.id;
+                document.getElementById("zoomTitle").textContent =
+                  `${c.owner.textContent} · ${c.title.textContent}`;
+                document.getElementById("zoomImg").src = c.objectUrl;
+                zm.style.display = "flex";
+              };
+              img.onerror = () => {
+                c.streaming = false;
+              };
+              cards.set(d.id, c);
+            }
+            c.owner.textContent = d.owner_ai || "Local";
+            c.title.textContent = d.task || d.name;
+            c.sub.textContent =
+              d.name + (d.session_kind ? " · " + d.session_kind : "");
+            c.st.textContent =
+              d.state === "live" ? "LIVE"
+              : d.state === "stale" ? "IDLE / STALE"
+              : "STARTING";
+            c.st.className = "pill " + (d.state === "live" ? "ok" : "warn");
+            const winTitles = (d.windows || [])
+              .map((w) => w && w.title)
+              .filter(Boolean);
+            c.winBar.textContent =
+              winTitles.length ?
+                "Windows: " + winTitles.join(" | ")
+              : "Windows: (hidden surface active)";
 
-      if((d.state==='live'||d.state==='stale')&&!c.streaming){
-        frameTasks.push(refreshCardFrame(d,c,epoch));
+            if ((d.state === "live" || d.state === "stale") && !c.streaming) {
+              frameTasks.push(refreshCardFrame(d, c, epoch));
+            }
+            const m = d.metrics || {};
+            const cpu =
+              typeof m.cpu_percent === "number" ?
+                m.cpu_percent.toFixed(1) + "% CPU"
+              : "—";
+            const ram =
+              typeof m.rss_bytes === "number" ?
+                Math.round(m.rss_bytes / 1048576) + " MB RAM"
+              : "—";
+            const fps =
+              typeof m.capture_fps === "number" ?
+                Math.round(m.capture_fps) + " FPS"
+              : "Live";
+            c.meta.innerHTML = `<span>${escapeHtml([cpu, ram, fps, (d.windows?.length || 0) + " win"].join(" · "))}</span><button class="danger" onclick="act('remove_device',{device_id:${jsArg(d.id)}})">Stop & Clean Up</button>`;
+          }
+          for (const [id, c] of cards) {
+            if (!seen.has(id)) {
+              if (c.objectUrl) URL.revokeObjectURL(c.objectUrl);
+              c.img.src = "";
+              c.node.remove();
+              cards.delete(id);
+            }
+          }
+          if (frameTasks.length) Promise.allSettled(frameTasks);
+        } catch (err) {
+          if (epoch === accountEpoch) {
+            document.getElementById("setupBanner").style.display = "flex";
+            if (connPill) {
+              connPill.textContent = "PC UNREACHABLE";
+              connPill.className = "pill warn";
+            }
+            if (statusTxt)
+              statusTxt.textContent =
+                "Could not reach paired Windows PC (" +
+                (err && err.message ? err.message : "offline") +
+                "). Verify Stealth Commander tunnel is active.";
+            if (emptyBox) {
+              emptyBox.style.display = "flex";
+              if (emptyMsg)
+                emptyMsg.textContent =
+                  "Paired PC is not responding right now. Start or reconnect Stealth Commander on Windows, then hit Refresh Now.";
+            }
+            dashboardTelemetry = null;
+            publishDashboardState();
+          }
+        } finally {
+          polling = false;
+        }
       }
-      const m=d.metrics||{};
-      const cpu=typeof m.cpu_percent==='number'?m.cpu_percent.toFixed(1)+'% CPU':'—';
-      const ram=typeof m.rss_bytes==='number'?Math.round(m.rss_bytes/1048576)+' MB RAM':'—';
-      const fps=typeof m.capture_fps==='number'?Math.round(m.capture_fps)+' FPS':'Live';
-      c.meta.innerHTML=`<span>${escapeHtml([cpu,ram,fps,(d.windows?.length||0)+' win'].join(' · '))}</span><button class="danger" onclick="act('remove_device',{device_id:${jsArg(d.id)}})">Stop & Clean Up</button>`;
-    }
-    for(const [id,c] of cards){if(!seen.has(id)){if(c.objectUrl)URL.revokeObjectURL(c.objectUrl);c.img.src='';c.node.remove();cards.delete(id);}}
-    if(frameTasks.length)Promise.allSettled(frameTasks);
-  }catch(err){
-    if(epoch===accountEpoch){
-      document.getElementById('setupBanner').style.display='flex';
-      if(connPill){connPill.textContent='PC UNREACHABLE';connPill.className='pill warn';}
-      if(statusTxt)statusTxt.textContent='Could not reach paired Windows PC ('+(err&&err.message?err.message:'offline')+'). Verify Stealth Commander tunnel is active.';
-      if(emptyBox){
-        emptyBox.style.display='flex';
-        if(emptyMsg)emptyMsg.textContent='Paired PC is not responding right now. Start or reconnect Stealth Commander on Windows, then hit Refresh Now.';
-      }
-      dashboardTelemetry=null;publishDashboardState();
-    }
-  }
-  finally{polling=false;}
-}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){const zm=document.getElementById('zoomModal');if(zm)zm.style.display='none';}});
-window.addEventListener('beforeunload',clearPrivateState);
-window.addEventListener('blur',hideAccountKey);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')hideAccountKey();});
-window.addEventListener('hashchange',()=>{history.replaceState(null,'',location.pathname);});
-initApiBase().then(()=>{if(location.pathname==='/billing')showTab('account',document.getElementById('acctTabBtn'));poll();});setInterval(poll,2500);
-</script>
-<script type="module" src="/dashboard-flow.js"></script>
-</body></html>
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          const zm = document.getElementById("zoomModal");
+          if (zm) zm.style.display = "none";
+          const menu = document.getElementById("profileMenu");
+          if (menu) menu.removeAttribute("open");
+        }
+      });
+      window.addEventListener("beforeunload", clearPrivateState);
+      window.addEventListener("blur", hideAccountKey);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") hideAccountKey();
+      });
+      window.addEventListener("hashchange", () => {
+        history.replaceState(null, "", location.pathname);
+      });
+      initApiBase().then(() => {
+        if (location.pathname === "/billing")
+          showTab("account", document.getElementById("acctTabBtn"));
+        poll();
+      });
+      setInterval(poll, 2500);
+    </script>
+    <script
+      type="module"
+      src="/dashboard-flow.js"></script>
+  </body>
+</html>

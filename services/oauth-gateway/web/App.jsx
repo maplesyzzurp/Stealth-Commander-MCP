@@ -108,6 +108,21 @@ export function App() {
     window.addEventListener('hashchange', handleHash);
     return () => window.removeEventListener('hashchange', handleHash);
   }, []);
+  useEffect(() => {
+    const closeMenu = event => {
+      const menu = document.getElementById('profileMenu');
+      if (!menu?.hasAttribute('open')) return;
+      if (event.type === 'keydown' && event.key !== 'Escape') return;
+      if (event.type === 'click' && menu.contains(event.target)) return;
+      menu.removeAttribute('open');
+    };
+    document.addEventListener('click', closeMenu);
+    document.addEventListener('keydown', closeMenu);
+    return () => {
+      document.removeEventListener('click', closeMenu);
+      document.removeEventListener('keydown', closeMenu);
+    };
+  }, []);
   function navigateSteps(event, index) {
     let next;
     if (event.key === 'ArrowRight') next = (index + 1) % connectionSteps.length;
@@ -120,16 +135,9 @@ export function App() {
     tabRefs.current[next]?.focus();
   }
   const signedIn = sessionState === 'authenticated';
-  const sessionLabel = { checking: 'Checking account', authenticated: 'Signed in', 'signed-out': 'Not signed in', unavailable: 'Account check unavailable' }[sessionState];
   const primaryHref = signedIn ? '/dashboard' : '/sign-up';
-  const primaryLabel = signedIn ? 'Open dashboard' : 'Create account';
+  const primaryLabel = signedIn ? 'Open dashboard' : 'Get started';
   return <div className="command-app">
-    <header className="app-header">
-      <a className="brand-button" href="/" aria-label="Stealth Commander home"><span className="brand-mark"><img src="/icon.png" width="40" height="40" alt="" /></span><strong>Stealth Commander</strong></a>
-      <div className="header-session" role="status" aria-label={sessionLabel} title={sessionLabel}><span className={`status-square ${signedIn ? 'is-known' : 'is-unconfirmed'}`} aria-hidden="true"/><span className="session-label">{sessionLabel}</span></div>
-      <a className="header-github" href="https://github.com/maplesyzzurp/Stealth-Commander-MCP" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" title="Open GitHub repository"><svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.78 10.78 0 0 1 5.64 0c2.15-1.46 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.1v3.08c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg></a>
-      <nav className="header-actions" aria-label="Account navigation">{!signedIn && <a className="button button-quiet header-signin" href="/sign-in">Sign in</a>}<a className="button button-primary" href={primaryHref}>{primaryLabel}</a></nav>
-    </header>
     <main className="landing-main">
       <section className="hero" aria-labelledby="hero-title">
         <h1 id="hero-title">Delegate work to your <span>Windows desktop.</span></h1>
@@ -161,7 +169,6 @@ export function App() {
       </section>
       <p className="roadmap">Mac, Linux, and more stealth tools coming soon.</p>
     </main>
-    <footer className="app-footer"><nav aria-label="Product information"><a href="/about">About</a><a href="/support">Support</a></nav></footer>
     <SetupDialog open={setupOpen} onClose={() => setSetupOpen(false)} onActivity={record} />
     <span className="sr-only" aria-live="polite">{announcement}</span>
   </div>;

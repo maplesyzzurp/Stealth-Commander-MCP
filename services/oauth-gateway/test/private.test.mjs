@@ -189,6 +189,7 @@ test('homepage CSP permits the bundled application without granting script execu
     assert.deepEqual(policy.get('connect-src'), ["'self'"]);
     assert.deepEqual(policy.get('style-src'), ["'self'", "'unsafe-inline'"]);
     assert.deepEqual(policy.get('img-src'), ["'self'"]);
+    assert.deepEqual(policy.get('form-action'), ["'self'"]);
     assert.deepEqual(policy.get('frame-ancestors'), ["'none'"]);
     assert.deepEqual(policy.get('base-uri'), ["'none'"]);
     for (const path of ['/about', '/support']) {
@@ -197,6 +198,7 @@ test('homepage CSP permits the bundled application without granting script execu
       assert.equal(restricted.has('script-src'), false);
       assert.equal(restricted.has('connect-src'), false);
       assert.deepEqual(restricted.get('style-src'), ["'unsafe-inline'"]);
+      assert.deepEqual(restricted.get('form-action'), ["'self'"]);
     }
   } finally { await f.mf.dispose(); }
 });
