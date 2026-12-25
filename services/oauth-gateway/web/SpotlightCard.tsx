@@ -38,7 +38,7 @@ const THEMES: Record<'dark' | 'light', Palette> = {
     surface: 'transparent',
     border: 'transparent',
     shadow: 'none',
-    light: '#a855f7',
+    light: '#e4e4e7',
     fill: 1,
     edge: 1
   },

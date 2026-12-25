@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import GradientASCII, { type GradientASCIIProps } from './GradientASCII.tsx';
 
 export const SITE_BACKGROUND_PROPS: GradientASCIIProps = {
-  colors: ['#2b0b4f', '#6d28d9', '#a855f7', '#ec4899', '#e9d5ff'],
+  colors: ['#18181b', '#3f3f46', '#71717a', '#d4d4d8', '#fafafa'],
   shape: 'horizon',
   characters: ' =+xX0S8#@',
   cellSize: 18,
@@ -22,7 +22,7 @@ export interface SiteBackgroundProps {
 export function SiteBackground({ className = '' }: SiteBackgroundProps) {
   return (
     <div
-      className={['fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#09060f]', className]
+      className={['fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#09090b]', className]
         .filter(Boolean)
         .join(' ')}
       aria-hidden="true"
