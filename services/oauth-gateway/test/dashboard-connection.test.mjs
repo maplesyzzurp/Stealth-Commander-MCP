@@ -2,8 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
+import { injectSiteHeader } from '../src/site-navbar.js';
 
-const html = await readFile(new URL('../assets/index.html', import.meta.url), 'utf8');
+const html = injectSiteHeader(await readFile(new URL('../assets/index.html', import.meta.url), 'utf8'), '/dashboard', { signedIn: true, showStatusDot: true, profileMode: 'dashboard' });
 const script = html.match(/<script id="site-connection">([\s\S]*?)<\/script>/)?.[1];
 
 const flush = async () => { for (let i = 0; i < 8; i++) await Promise.resolve(); };

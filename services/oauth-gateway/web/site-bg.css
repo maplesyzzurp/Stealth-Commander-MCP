@@ -1,0 +1,140 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./StaggeredMenu.css";
+
+@source "./AnimatedBeam.tsx";
+@source "./BorderBeam.tsx";
+@source "./BrandIcons.tsx";
+@source "./GradientASCII.tsx";
+@source "./GradualSpacingText.tsx";
+@source "./GooeySvgFilter.tsx";
+@source "./Layout.tsx";
+@source "./ShinyText.tsx";
+@source "./SparklesCore.tsx";
+@source "./SpotlightCard.tsx";
+@source "./StaggeredMenu.tsx";
+@source "./Terminal.tsx";
+@source "./TextAnimation.tsx";
+@source "./TextType.jsx";
+@source "./App.jsx";
+@source "./site-bg.tsx";
+
+@theme {
+  --animate-text-rise: text-rise var(--ta-duration, 0.6s)
+    cubic-bezier(0.23, 1, 0.32, 1) both;
+  --animate-text-scale-in: text-scale-in var(--ta-duration, 0.6s)
+    cubic-bezier(0.23, 1, 0.32, 1) both;
+  --animate-text-blur-in: text-blur-in var(--ta-duration, 0.8s)
+    cubic-bezier(0.23, 1, 0.32, 1) both;
+  --animate-text-bounce-in: text-bounce-in var(--ta-duration, 0.8s)
+    cubic-bezier(0.23, 1, 0.32, 1) both;
+  --animate-text-pop-in: text-pop-in var(--ta-duration, 0.5s)
+    cubic-bezier(0.23, 1, 0.32, 1) both;
+  --animate-text-wave: text-wave var(--ta-duration, 1.6s) ease-in-out infinite;
+}
+
+@keyframes text-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes text-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes text-blur-in {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes text-bounce-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-1em);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(0.18em);
+  }
+  75% {
+    transform: translateY(-0.08em);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes text-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes text-wave {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.3em);
+  }
+}
+
+html {
+  background: #09090b;
+}
+
+body {
+  background: transparent;
+}
+
+:where(body > :not(#site-bg):not(script):not(style)) {
+  position: relative;
+  z-index: 1;
+}
+
+#site-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: #09090b;
+}
+
+.site-bg-scrim {
+  background: radial-gradient(
+    ellipse at 50% 25%,
+    rgba(9, 9, 11, 0.25),
+    rgba(9, 9, 11, 0.72)
+  );
+}
