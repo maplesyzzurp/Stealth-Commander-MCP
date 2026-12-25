@@ -10,7 +10,11 @@
     "test": "npm run typecheck && npm run build && node --test --test-concurrency=1 test/*.test.mjs"
   },
   "dependencies": {
-    "@cloudflare/workers-oauth-provider": "1.2.4"
+    "@cloudflare/workers-oauth-provider": "1.2.4",
+    "@tsparticles/engine": "^4.6.0",
+    "@tsparticles/react": "^4.6.0",
+    "@tsparticles/slim": "^4.6.0",
+    "framer-motion": "^15.0.3"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
