@@ -13,7 +13,7 @@
       content="Learn how Stealth Commander connects AI tools to your paired Windows PC through OAuth, with commands, supported hidden desktops, and local device consent." />
     <meta
       name="theme-color"
-      content="#09060f" />
+      content="#09090b" />
     <title>About Stealth Commander | Windows Client and MCP Setup</title>
     <link
       rel="canonical"
@@ -76,13 +76,13 @@
     <style>
       :root {
         color-scheme: dark;
-        --bg: #09060f;
-        --panel: #110c19;
-        --line: #32243e;
-        --text: #f4effa;
-        --muted: #aca1bd;
-        --accent: #a855f7;
-        --magenta: #ec4899;
+        --bg: #09090b;
+        --panel: rgba(17, 17, 20, 0.92);
+        --line: #27272a;
+        --text: #fafafa;
+        --muted: #a1a1aa;
+        --accent: #fafafa;
+        --magenta: #a1a1aa;
         font-family:
           Inter,
           ui-sans-serif,
@@ -107,15 +107,15 @@
         line-height: 1.65;
       }
       a {
-        color: var(--accent);
+        color: #fafafa;
         text-underline-offset: 0.22em;
       }
       a:hover {
-        color: #e9d5ff;
+        color: #d4d4d8;
       }
       a:focus-visible,
       summary:focus-visible {
-        outline: 3px solid var(--accent);
+        outline: 2px solid #e4e4e7;
         outline-offset: 5px;
         border-radius: 3px;
       }
@@ -191,7 +191,7 @@
       }
       .lead {
         max-width: 680px;
-        color: #c7bbd5;
+        color: #d4d4d8;
         font-size: 18px;
         line-height: 1.65;
       }
@@ -204,8 +204,8 @@
         place-items: center;
         width: 220px;
         aspect-ratio: 1;
-        background: #f3eff8;
-        border: 1px solid #fff;
+        background: #fafafa;
+        border: 1px solid #ffffff;
         border-radius: 32px;
         padding: 28px;
       }
@@ -234,27 +234,29 @@
         align-items: center;
         min-height: 46px;
         padding: 11px 19px;
-        border: 1px solid #a855f7;
+        border: 1px solid #fafafa;
         border-radius: 8px;
-        background: #a855f7;
-        color: #09060f;
+        background: #fafafa;
+        color: #09090b;
         font-size: 14px;
-        font-weight: 650;
+        font-weight: 600;
         text-decoration: none;
+        transition: background 0.15s ease, border-color 0.15s ease;
       }
       .button:hover {
-        background: #d8b4fe;
-        border-color: #d8b4fe;
-        color: #09060f;
+        background: #e4e4e7;
+        border-color: #e4e4e7;
+        color: #09090b;
       }
       .button.secondary {
-        background: transparent;
-        border-color: #493456;
-        color: var(--text);
+        background: #18181b;
+        border-color: #27272a;
+        color: #fafafa;
       }
       .button.secondary:hover {
-        background: #1c1228;
-        border-color: #8b67a5;
+        background: #27272a;
+        border-color: #3f3f46;
+        color: #ffffff;
       }
       .access-note {
         display: flex;
@@ -262,9 +264,9 @@
         gap: 13px;
         padding: 18px 20px;
         border: 1px solid var(--line);
-        border-left: 3px solid var(--magenta);
-        border-radius: 8px;
-        background: #130b1c;
+        border-left: 3px solid #fafafa;
+        border-radius: 10px;
+        background: var(--panel);
         color: var(--muted);
         font-size: 14px;
       }
@@ -325,7 +327,7 @@
         margin-bottom: 9px;
       }
       .checklist {
-        color: #cbbdd7;
+        color: #d4d4d8;
       }
       .steps {
         list-style: none;
@@ -382,7 +384,7 @@
         flex-wrap: wrap;
         gap: 20px;
         padding: 27px 0 35px;
-        color: #a597b3;
+        color: #a1a1aa;
         font-size: 12px;
       }
       @media (max-width: 800px) {

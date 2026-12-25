@@ -25,14 +25,13 @@
           system-ui,
           -apple-system,
           sans-serif;
-        background: #09060f;
-        color: #f0e9f8;
-        --bg: #09060f;
-        --panel: #110c19;
-        --border: #30213e;
-        --muted: #aca1bd;
-        --accent: #a855f7;
-        --magenta: #ec4899;
+        background: #09090b;
+        color: #fafafa;
+        --bg: #09090b;
+        --panel: #111114;
+        --border: #27272a;
+        --muted: #a1a1aa;
+        --accent: #fafafa;
         --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
       }
       * {
@@ -61,12 +60,12 @@
       a:focus-visible,
       input:focus-visible,
       select:focus-visible {
-        outline: 2px solid #c582ff;
+        outline: 2px solid #e4e4e7;
         outline-offset: 4px;
       }
       ::selection {
-        background: #622886;
-        color: #fff;
+        background: #fafafa;
+        color: #09090b;
       }
       .workspace-bar-inner {
         width: 100%;
@@ -80,7 +79,7 @@
         gap: 8px 20px;
       }
       .workspace-bar {
-        background: #0f0a16f5;
+        background: rgba(9, 9, 11, 0.94);
         border-bottom: 1px solid var(--border);
       }
       .workspace-meta {
@@ -92,7 +91,7 @@
       }
       .workspace-host {
         font: 11px/1.2 var(--mono);
-        color: #9f8bb1;
+        color: #a1a1aa;
         white-space: nowrap;
       }
       .dot {
@@ -115,7 +114,7 @@
       }
       .tab {
         background: transparent;
-        color: #a99ab9;
+        color: #a1a1aa;
         border: 0;
         border-bottom: 2px solid transparent;
         padding: 13px 2px 15px;
@@ -128,11 +127,11 @@
       }
       .tab.active {
         background: transparent;
-        color: #e0b4ff;
-        border-color: #b55cff;
+        color: #ffffff;
+        border-color: #fafafa;
       }
       .tab:hover {
-        color: #f0d7ff;
+        color: #fafafa;
         background: transparent;
       }
       .tab #acctBadge {
@@ -170,7 +169,7 @@
       .view-heading .eyebrow {
         font: 9px/1.4 var(--mono);
         letter-spacing: 0.12em;
-        color: #cc8dff;
+        color: #a1a1aa;
       }
       .view-heading h1 {
         margin: 10px 0 7px;
@@ -178,16 +177,17 @@
         line-height: 1.2;
         letter-spacing: -0.045em;
         font-weight: 550;
+        color: #fafafa;
       }
       .view-heading p {
         margin: 0;
-        color: #a898ba;
+        color: #a1a1aa;
         font-size: 12px;
         line-height: 1.6;
       }
       .view-heading-label {
         font: 9px/1.5 var(--mono);
-        color: #9b87ae;
+        color: #a1a1aa;
         letter-spacing: 0.06em;
       }
       .kpis {
@@ -196,18 +196,18 @@
         gap: 1px;
         background: var(--border);
         border: 1px solid var(--border);
-        border-radius: 7px;
+        border-radius: 8px;
         overflow: hidden;
         margin-bottom: 20px;
       }
       .kpi {
         min-width: 0;
-        background: #110c19;
+        background: #111114;
         padding: 17px 19px;
       }
       .kpi .lbl {
         font: 8px/1.5 var(--mono);
-        color: #a18db4;
+        color: #a1a1aa;
         text-transform: uppercase;
         letter-spacing: 0.08em;
       }
@@ -218,6 +218,7 @@
         margin-top: 7px;
         overflow-wrap: anywhere;
         letter-spacing: -0.025em;
+        color: #fafafa;
       }
       .grid {
         display: grid;
@@ -229,7 +230,7 @@
         min-width: 0;
         background: var(--panel);
         border: 1px solid var(--border);
-        border-radius: 7px;
+        border-radius: 8px;
         padding: 19px;
         display: flex;
         flex-direction: column;
@@ -242,7 +243,7 @@
         line-height: 1.6;
         text-transform: uppercase;
         letter-spacing: 0.07em;
-        color: #bd9ed4;
+        color: #e4e4e7;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -253,7 +254,7 @@
         font-size: 12px;
         line-height: 1.8;
         margin: 0;
-        color: #b6a6c4;
+        color: #a1a1aa;
       }
       .row {
         display: flex;
@@ -263,45 +264,45 @@
       }
       .pill {
         padding: 4px 8px;
-        border-radius: 4px;
-        background: #1b1225;
-        border: 1px solid #3d2950;
-        color: #bda5cf;
+        border-radius: 9999px;
+        background: #18181b;
+        border: 1px solid #27272a;
+        color: #d4d4d8;
         font: 9px/1.4 var(--mono);
       }
       .pill.ok {
-        background: #291539;
-        border-color: #70418f;
-        color: #dbb1f8;
+        background: rgba(16, 185, 129, 0.14);
+        border-color: rgba(52, 211, 153, 0.35);
+        color: #6ee7b7;
       }
       .pill.warn {
-        background: #251024;
-        border-color: #70315f;
-        color: #e8a4ce;
+        background: rgba(245, 158, 11, 0.12);
+        border-color: rgba(251, 191, 36, 0.35);
+        color: #fcd34d;
       }
       input,
       select {
         flex: 1;
         min-width: 130px;
         max-width: 100%;
-        background: #0b0711;
-        border: 1px solid #483054;
-        color: #f0e9f8;
+        background: #09090b;
+        border: 1px solid #27272a;
+        color: #fafafa;
         padding: 10px 11px;
-        border-radius: 5px;
+        border-radius: 6px;
         font-size: 12px;
       }
       input::placeholder {
-        color: #84748f;
+        color: #71717a;
       }
       button,
       a.btn {
-        background: #a855f7;
-        color: #10051d;
-        border: 1px solid #a855f7;
+        background: #fafafa;
+        color: #09090b;
+        border: 1px solid #fafafa;
         padding: 9px 12px;
         min-height: 34px;
-        border-radius: 5px;
+        border-radius: 6px;
         font-size: 11px;
         font-weight: 600;
         cursor: pointer;
@@ -316,33 +317,33 @@
       }
       button:hover,
       a.btn:hover {
-        background: #bd6bff;
-        border-color: #bd6bff;
+        background: #e4e4e7;
+        border-color: #e4e4e7;
       }
       button.sec,
       a.btn.sec {
-        background: #1b1127;
-        border: 1px solid #443052;
-        color: #d5c4e3;
+        background: #18181b;
+        border: 1px solid #27272a;
+        color: #fafafa;
       }
       button.sec:hover,
       a.btn.sec:hover {
-        background: #2b183a;
-        border-color: #81549d;
+        background: #27272a;
+        border-color: #3f3f46;
       }
       button.danger {
-        background: #2b1028;
-        border: 1px solid #853567;
-        color: #f7a6d4;
+        background: rgba(127, 29, 29, 0.35);
+        border: 1px solid #991b1b;
+        color: #fecaca;
       }
       button.danger:hover {
-        background: #451535;
-        border-color: #c64c94;
+        background: #7f1d1d;
+        border-color: #dc2626;
       }
       button.ok {
-        background: #6e2b9e;
-        border-color: #9f57cf;
-        color: #f5e9ff;
+        background: rgba(16, 185, 129, 0.18);
+        border-color: rgba(52, 211, 153, 0.45);
+        color: #6ee7b7;
       }
       button:disabled,
       select:disabled {
@@ -354,23 +355,23 @@
         display: block;
         margin: 0;
         padding: 12px;
-        background: #0a0610;
-        border: 1px solid #32203f;
-        border-radius: 5px;
+        background: #09090b;
+        border: 1px solid #27272a;
+        border-radius: 6px;
         font-size: 11px;
         overflow: auto;
         white-space: pre-wrap;
         overflow-wrap: anywhere;
         word-break: break-word;
-        color: #d7b1f2;
+        color: #e4e4e7;
         font-family: var(--mono);
         line-height: 1.8;
       }
       .card {
         min-width: 0;
-        background: #110c19;
+        background: #111114;
         border: 1px solid var(--border);
-        border-radius: 7px;
+        border-radius: 8px;
         overflow: hidden;
       }
       .card-hd {
@@ -380,19 +381,20 @@
         padding: 13px;
         font-size: 12px;
         font-weight: 550;
+        color: #fafafa;
         border-bottom: 1px solid var(--border);
       }
       .card img {
         width: 100%;
         display: block;
-        background: #07050a;
+        background: #09090b;
         aspect-ratio: 16/10;
         object-fit: contain;
       }
       .meta {
         padding: 10px 13px;
         font: 9px/1.5 var(--mono);
-        color: #a898b8;
+        color: #a1a1aa;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -409,11 +411,11 @@
       td {
         text-align: left;
         padding: 11px 10px;
-        border-bottom: 1px solid #2a1b36;
+        border-bottom: 1px solid #27272a;
         overflow-wrap: anywhere;
       }
       th {
-        color: #947fa8;
+        color: #a1a1aa;
         font: 8px/1.5 var(--mono);
         text-transform: uppercase;
         letter-spacing: 0.06em;
@@ -427,12 +429,12 @@
         gap: 16px;
         border-top: 1px solid var(--border);
         padding: 16px 28px;
-        color: #8f7b9f;
+        color: #a1a1aa;
         font: 8px/1.5 var(--mono);
         letter-spacing: 0.06em;
       }
       .dashboard-footer a {
-        color: #c49bdc;
+        color: #fafafa;
         text-decoration: none;
       }
       .dashboard-footer nav {
@@ -444,28 +446,28 @@
         bottom: 20px;
         right: 20px;
         max-width: calc(100vw - 40px);
-        background: #37174c;
-        border: 1px solid #a855f7;
-        color: #f6e6ff;
+        background: #18181b;
+        border: 1px solid #3f3f46;
+        color: #fafafa;
         padding: 12px 17px;
-        border-radius: 7px;
+        border-radius: 8px;
         font-size: 12px;
         display: none;
         z-index: 99;
-        box-shadow: 0 8px 30px #0007;
+        box-shadow: 0 8px 30px #0009;
       }
       #setupBanner {
         margin: 20px 28px;
         max-width: 1584px;
-        border-color: #693b86 !important;
-        background: #160c20 !important;
+        border-color: #3f3f46 !important;
+        background: #111114 !important;
       }
       #authModal {
-        background: #09040ed9 !important;
-        backdrop-filter: blur(5px);
+        background: rgba(9, 9, 11, 0.85) !important;
+        backdrop-filter: blur(6px);
       }
       #authModal > .panel {
-        border-color: #9156b8 !important;
+        border-color: #3f3f46 !important;
       }
       #authModal .panel h3 {
         font-size: 11px;
@@ -519,6 +521,9 @@
         .workspace-bar {
           padding: 0 16px;
           gap: 4px 12px;
+        }
+        .workspace-bar-inner {
+          padding: 0;
         }
         .workspace-meta {
           margin-left: 0;
@@ -646,7 +651,7 @@
         padding: 17px 19px;
         cursor: pointer;
         list-style: none;
-        color: #cdb5df;
+        color: #fafafa;
         font-size: 12px;
         font-weight: 500;
       }
@@ -655,21 +660,21 @@
       }
       .device-tools > summary::after {
         content: "+";
-        color: #c084fc;
+        color: #a1a1aa;
         font: 20px/1 var(--mono);
       }
       .device-tools[open] > summary::after {
         content: "−";
       }
       .device-tools > summary:focus-visible {
-        outline: 2px solid #c582ff;
+        outline: 2px solid #e4e4e7;
         outline-offset: -5px;
       }
       .device-tools > summary small {
         display: block;
         margin-top: 5px;
         font: 9px/1.4 var(--mono);
-        color: #9482a4;
+        color: #a1a1aa;
       }
       .device-tools > .panel {
         border: 0;
@@ -707,7 +712,7 @@
       }
       #manualClientSetup > summary {
         font-size: 13px;
-        color: #d8b1f2;
+        color: #fafafa;
         padding: 4px 0;
       }
       #view-devices > .kpis,
@@ -716,19 +721,19 @@
       }
       .advanced-settings {
         margin: 16px 0;
-        border: 1px solid #44304e;
-        border-radius: 5px;
-        background: #100c16f5;
+        border: 1px solid #27272a;
+        border-radius: 8px;
+        background: rgba(17, 17, 20, 0.94);
         overflow: hidden;
       }
       .advanced-settings > summary {
         padding: 18px 22px;
         font-size: 16px;
-        color: #d7b4ed;
+        color: #fafafa;
       }
       .advanced-settings > .panel {
         border: 0;
-        border-top: 1px solid #44304e;
+        border-top: 1px solid #27272a;
         border-radius: 0;
       }
       .advanced-settings > .grid {
@@ -755,7 +760,7 @@
         font-size: 34px;
       }
       .panel {
-        background: #100c16f8;
+        background: rgba(17, 17, 20, 0.94);
         padding: 26px;
         gap: 18px;
       }
@@ -826,7 +831,7 @@
         font-size: 14px;
       }
       .dashboard-footer {
-        background: #0d0912f5;
+        background: rgba(9, 9, 11, 0.94);
         font-size: 12px;
         padding: 22px 32px;
       }
@@ -1281,7 +1286,7 @@ Use OAuth and explicitly select a paired PC. The Windows client must be installe
               >
               <span
                 id="liveStatusText"
-                style="font-size: 13px; color: #cbbbd9"
+                style="font-size: 13px; color: #a1a1aa"
                 >Connecting to paired Windows PC...</span
               >
             </div>
@@ -1346,7 +1351,7 @@ Use OAuth and explicitly select a paired PC. The Windows client must be installe
           style="display: none; margin-bottom: 12px">
           <p
             id="liveEmptyMsg"
-            style="margin: 0; color: #b6a6c4">
+            style="margin: 0; color: #a1a1aa">
             No active hidden desktops detected yet. Launch one above or start a
             task from Antigravity, Codex/GPT, Claude, or Droid — it will appear
             here automatically.
@@ -1361,7 +1366,7 @@ Use OAuth and explicitly select a paired PC. The Windows client must be installe
             display: none;
             position: fixed;
             inset: 0;
-            background: #07040be8;
+            background: rgba(9, 9, 11, 0.92);
             z-index: 120;
             padding: 24px;
             align-items: center;
@@ -1379,7 +1384,7 @@ Use OAuth and explicitly select a paired PC. The Windows client must be installe
             ">
             <strong
               id="zoomTitle"
-              style="color: #f5ebff"
+              style="color: #fafafa"
               >Hidden Desktop</strong
             >
             <button
@@ -1396,9 +1401,9 @@ Use OAuth and explicitly select a paired PC. The Windows client must be installe
             style="
               max-width: 100%;
               max-height: 82vh;
-              border: 1px solid #483054;
+              border: 1px solid #27272a;
               border-radius: 8px;
-              background: #050308;
+              background: #09090b;
               object-fit: contain;
             " />
         </div>
@@ -1583,7 +1588,7 @@ Click "Run Environment Doctor" to inspect Python, Chrome, PyCharm, and Direct3D 
               </button>
               <span
                 id="acctAuthMsg"
-                style="font-size: 12px; color: #f2a0cd"></span>
+                style="font-size: 12px; color: #fca5a5"></span>
             </div>
             <details class="advanced-settings">
               <summary>Advanced: key or command-line sign in</summary>
@@ -1852,8 +1857,8 @@ node ./bin/stealth-commander.js doctor</pre
         style="
           width: 100%;
           max-width: 440px;
-          border-color: #a855f7;
-          box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+          border-color: #3f3f46;
+          box-shadow: 0 16px 48px rgba(0, 0, 0, 0.7);
         ">
         <h3>
           <span>Stealth Commander Account</span
@@ -1927,7 +1932,7 @@ node ./bin/stealth-commander.js doctor</pre
           </button>
           <span
             id="mAcctAuthMsg"
-            style="font-size: 12px; color: #f2a0cd"></span>
+            style="font-size: 12px; color: #fca5a5"></span>
         </div>
       </div>
     </div>
@@ -1938,8 +1943,8 @@ node ./bin/stealth-commander.js doctor</pre
       style="
         display: none;
         margin-bottom: 10px;
-        border-color: #a855f7;
-        background: #160c20;
+        border-color: #3f3f46;
+        background: #111114;
       ">
       <h3>
         <span id="setupBannerTitle"
@@ -1964,7 +1969,7 @@ node ./bin/stealth-commander.js doctor</pre
       </h3>
       <p
         id="setupBannerDescription"
-        style="margin: 0; font-size: 12px; color: #b7a4c9">
+        style="margin: 0; font-size: 12px; color: #a1a1aa">
         Sign in to manage your paired Windows PCs. To pair a new PC, run the
         command below in PowerShell on that Windows PC.
       </p>
@@ -2460,8 +2465,11 @@ node ./bin/stealth-commander.js doctor</pre
           btn.setAttribute("aria-label", "Account menu");
           btn.setAttribute("title", displayName);
         }
+        const initial = (displayName[0] || "A").toUpperCase();
+        const navInit = document.getElementById("navProfileInitial");
+        if (navInit) navInit.textContent = initial;
         const pInit = document.getElementById("profileAvatarInitial");
-        if (pInit) pInit.textContent = (displayName[0] || "A").toUpperCase();
+        if (pInit) pInit.textContent = initial;
         const pName = document.getElementById("profileMenuName");
         if (pName) pName.textContent = displayName;
         const pEmail = document.getElementById("profileMenuEmail");
@@ -2499,7 +2507,7 @@ node ./bin/stealth-commander.js doctor</pre
       </tr>`;
                 })
                 .join("")
-            : '<tr><td colspan="4" style="color:#aca1bd">No Windows PCs linked yet. Run the Setup Command on your PC.</td></tr>';
+            : '<tr><td colspan="4" style="color:#a1a1aa">No Windows PCs linked yet. Run the Setup Command on your PC.</td></tr>';
         }
         if (sel) {
           if (devs.length) {
@@ -2893,7 +2901,7 @@ node ./bin/stealth-commander.js doctor</pre
               (c) => `<tr>
       <td><strong>${escapeHtml(c.name)}</strong></td>
       <td><span class="pill ${c.connected ? "ok" : "warn"}">${c.connected ? "CONFIGURED" : "NOT CONFIGURED"}</span></td>
-      <td style="color:#aca1bd;font-family:monospace;font-size:11px">${escapeHtml(c.config_path)}</td>
+      <td style="color:#a1a1aa;font-family:monospace;font-size:11px">${escapeHtml(c.config_path)}</td>
       <td><button class="sec" onclick="act('sync_clients')">Update configs</button></td>
     </tr>`,
             )
@@ -2903,10 +2911,10 @@ node ./bin/stealth-commander.js doctor</pre
           document.getElementById("devTable").innerHTML = devs
             .map(
               (d) => `<tr>
-      <td><strong>${escapeHtml(d.name)}</strong>${d.task && d.kind !== "host" ? `<div style="font-size:11px;color:#c9b4d9">${escapeHtml(d.task)}</div>` : ""}</td>
+      <td><strong>${escapeHtml(d.name)}</strong>${d.task && d.kind !== "host" ? `<div style="font-size:11px;color:#d4d4d8">${escapeHtml(d.task)}</div>` : ""}</td>
       <td>${d.kind === "host" ? "Windows Host PC" : escapeHtml(d.owner_ai || "Hidden Desktop")}</td>
       <td><span class="pill ${d.online && !d.needs_reconnect ? "ok" : "warn"}">${escapeHtml(d.status_text || (d.online ? "ONLINE" : "NEEDS RECONNECT"))}</span></td>
-      <td style="color:#aca1bd;font-size:11px">${escapeHtml(d.telemetry || d.endpoint || "—")}</td>
+      <td style="color:#a1a1aa;font-size:11px">${escapeHtml(d.telemetry || d.endpoint || "—")}</td>
       <td class="row">
         <button class="sec" onclick="act('reconnect_device',{device_id:${jsArg(d.id)}})">Reconnect</button>
         ${d.kind === "host" ? `<button class="sec" onclick="act('doctor')">Ping / Doctor</button>` : `<button class="sec" onclick="showTab('live',document.querySelector('[data-tab=live]'))">Live View</button><button class="danger" onclick="act('remove_device',{device_id:${jsArg(d.id)}})">Stop & Clean Up</button>`}
@@ -2925,15 +2933,15 @@ node ./bin/stealth-commander.js doctor</pre
               evs
                 .map(
                   (e) => `<tr>
-      <td style="color:#aca1bd">${escapeHtml(e.time)}</td>
+      <td style="color:#a1a1aa">${escapeHtml(e.time)}</td>
       <td><strong>${escapeHtml(e.tool)}</strong></td>
       <td><span class="pill ${e.ok ? "ok" : "warn"}">${e.ok ? "OK" : "ERR"}</span></td>
       <td>${escapeHtml(e.ms)} ms</td>
-      <td style="color:#aca1bd;font-family:monospace;font-size:11px">${escapeHtml(e.summary || "")}</td>
+      <td style="color:#a1a1aa;font-family:monospace;font-size:11px">${escapeHtml(e.summary || "")}</td>
     </tr>`,
                 )
                 .join("")
-            : '<tr><td colspan="5" style="color:#aca1bd">No recent tool calls recorded yet.</td></tr>';
+            : '<tr><td colspan="5" style="color:#a1a1aa">No recent tool calls recorded yet.</td></tr>';
 
           const seen = new Set();
           const frameTasks = [];
@@ -2958,7 +2966,7 @@ node ./bin/stealth-commander.js doctor</pre
                 "font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:260px";
               const sub = document.createElement("div");
               sub.style.cssText =
-                "font:11px/1.35 var(--mono);color:#9f8bb1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
+                "font:11px/1.35 var(--mono);color:#a1a1aa;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
               titleRow.append(owner, title);
               left.append(titleRow, sub);
               const st = document.createElement("span");
@@ -2970,7 +2978,7 @@ node ./bin/stealth-commander.js doctor</pre
               img.title = "Click to expand fullscreen";
               const winBar = document.createElement("div");
               winBar.style.cssText =
-                "padding:8px 13px 0;font:11px/1.4 var(--mono);color:#c7b7d8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
+                "padding:8px 13px 0;font:11px/1.4 var(--mono);color:#d4d4d8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
               const meta = document.createElement("div");
               meta.className = "meta";
               node.append(hd, img, winBar, meta);
@@ -3083,6 +3091,9 @@ node ./bin/stealth-commander.js doctor</pre
         if (document.visibilityState === "hidden") hideAccountKey();
       });
       window.addEventListener("hashchange", () => {
+        if (location.hash === "#account" || location.hash === "#settings") {
+          openProfileTab(location.hash.slice(1));
+        }
         history.replaceState(null, "", location.pathname);
       });
       initApiBase().then(() => {
