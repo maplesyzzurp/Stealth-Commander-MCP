@@ -35,6 +35,7 @@ test('dashboard navbar wires tab actions, status dot, and logout handler', () =>
     user: { name: 'Operator', email: 'operator@example.test' }
   });
   assert.match(html, /id="hdot"/);
+  assert.match(html, /id="navProfileInitial"[^>]*>O</);
   assert.match(html, /href="\/dashboard" aria-current="page">Dashboard<\/a>/);
   assert.match(html, /onclick="openProfileTab\('account'\)"/);
   assert.match(html, /onclick="openProfileTab\('settings'\)"/);
