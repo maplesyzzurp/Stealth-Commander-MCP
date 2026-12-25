@@ -318,7 +318,7 @@ async function navigateSoft(targetUrl: URL, { pushState = true }: { pushState?: 
   }
 
   for (const child of Array.from(document.body.children)) {
-    if (child.id === 'site-bg' || child.classList.contains('site-header')) continue;
+    if (child.id === 'site-bg' || child.id === 'sm-nav-root' || child.classList.contains('site-header')) continue;
     if (child.tagName === 'SCRIPT' && child.hasAttribute('data-persistent-script')) continue;
     child.remove();
   }
@@ -336,6 +336,7 @@ async function navigateSoft(targetUrl: URL, { pushState = true }: { pushState?: 
   }
 
   mountRouteScript(finalUrl.pathname);
+  window.dispatchEvent(new CustomEvent('stealth-route-changed', { detail: { pathname: finalUrl.pathname } }));
 
   if (finalUrl.hash) {
     const anchor = document.getElementById(finalUrl.hash.slice(1));
@@ -363,16 +364,18 @@ export function initSiteRouter(): void {
 
   tagInitialRouteAssets();
 
-  // Close the profile dropdown across every page when clicking outside or pressing Escape.
-  const closeProfileMenu = (event: Event) => {
-    const menu = document.getElementById('profileMenu');
-    if (!menu?.hasAttribute('open')) return;
+  // Close header dropdowns (profile + mobile nav) across every page on outside click or Escape.
+  const closeHeaderMenus = (event: Event) => {
     if (event instanceof KeyboardEvent && event.key !== 'Escape') return;
-    if (event.type === 'click' && event.target instanceof Node && menu.contains(event.target)) return;
-    menu.removeAttribute('open');
+    for (const id of ['profileMenu', 'mobileNavMenu']) {
+      const menu = document.getElementById(id);
+      if (!menu?.hasAttribute('open')) continue;
+      if (event.type === 'click' && event.target instanceof Node && menu.contains(event.target)) continue;
+      menu.removeAttribute('open');
+    }
   };
-  document.addEventListener('click', closeProfileMenu);
-  document.addEventListener('keydown', closeProfileMenu);
+  document.addEventListener('click', closeHeaderMenus);
+  document.addEventListener('keydown', closeHeaderMenus);
 
   // Clear prefetch cache before logout or form submissions so signed-in header state never lags.
   document.addEventListener(
@@ -409,6 +412,7 @@ export function initSiteRouter(): void {
 
     event.preventDefault();
     document.getElementById('profileMenu')?.removeAttribute('open');
+    document.getElementById('mobileNavMenu')?.removeAttribute('open');
     void navigateSoft(url, { pushState: true });
   });
 

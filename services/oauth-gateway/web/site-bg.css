@@ -1,24 +1,35 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
+@import "./StaggeredMenu.css";
 
 @source "./AnimatedBeam.tsx";
+@source "./BorderBeam.tsx";
 @source "./BrandIcons.tsx";
 @source "./GradientASCII.tsx";
+@source "./GradualSpacingText.tsx";
 @source "./GooeySvgFilter.tsx";
-@source "./GradientText.tsx";
 @source "./Layout.tsx";
 @source "./ShinyText.tsx";
+@source "./SparklesCore.tsx";
 @source "./SpotlightCard.tsx";
+@source "./StaggeredMenu.tsx";
+@source "./Terminal.tsx";
 @source "./TextAnimation.tsx";
+@source "./TextType.jsx";
 @source "./App.jsx";
 @source "./site-bg.tsx";
 
 @theme {
-  --animate-text-rise: text-rise var(--ta-duration, 0.6s) cubic-bezier(0.23, 1, 0.32, 1) both;
-  --animate-text-scale-in: text-scale-in var(--ta-duration, 0.6s) cubic-bezier(0.23, 1, 0.32, 1) both;
-  --animate-text-blur-in: text-blur-in var(--ta-duration, 0.8s) cubic-bezier(0.23, 1, 0.32, 1) both;
-  --animate-text-bounce-in: text-bounce-in var(--ta-duration, 0.8s) cubic-bezier(0.23, 1, 0.32, 1) both;
-  --animate-text-pop-in: text-pop-in var(--ta-duration, 0.5s) cubic-bezier(0.23, 1, 0.32, 1) both;
+  --animate-text-rise: text-rise var(--ta-duration, 0.6s)
+    cubic-bezier(0.23, 1, 0.32, 1) both;
+  --animate-text-scale-in: text-scale-in var(--ta-duration, 0.6s)
+    cubic-bezier(0.23, 1, 0.32, 1) both;
+  --animate-text-blur-in: text-blur-in var(--ta-duration, 0.8s)
+    cubic-bezier(0.23, 1, 0.32, 1) both;
+  --animate-text-bounce-in: text-bounce-in var(--ta-duration, 0.8s)
+    cubic-bezier(0.23, 1, 0.32, 1) both;
+  --animate-text-pop-in: text-pop-in var(--ta-duration, 0.5s)
+    cubic-bezier(0.23, 1, 0.32, 1) both;
   --animate-text-wave: text-wave var(--ta-duration, 1.6s) ease-in-out infinite;
 }
 
@@ -89,7 +100,8 @@
 }
 
 @keyframes text-wave {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0);
   }
   50% {
@@ -98,7 +110,7 @@
 }
 
 html {
-  background: #09060f;
+  background: #09090b;
 }
 
 body {
@@ -116,9 +128,13 @@ body {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  background: #09060f;
+  background: #09090b;
 }
 
 .site-bg-scrim {
-  background: radial-gradient(ellipse at 50% 25%, rgba(9, 6, 15, 0.22), rgba(9, 6, 15, 0.64));
+  background: radial-gradient(
+    ellipse at 50% 25%,
+    rgba(9, 9, 11, 0.25),
+    rgba(9, 9, 11, 0.72)
+  );
 }
